@@ -1,0 +1,26 @@
+# Core Web & API Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.12.0
+python-multipart>=0.0.20
+sqlalchemy>=2.0.35
+
+# Machine Learning & Deep Learning Stack
+scikit-learn>=1.5.0
+torch>=2.2.0
+optuna>=4.0.0
+xgboost>=2.0.0
+lightgbm>=4.3.0
+catboost>=1.2.0
+shap>=0.45.0
+
+# Scientific & Data Processing
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.13.0
+joblib>=1.4.0
+
+# Testing & Quality
+pytest>=8.0.0
+httpx>=0.27.0

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Breast Cancer Detection | Deep Learning & Vision Transformer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07l14.14-14.14"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">TCGA-BRCA Vision AI</h1>
+          <p class="brand-subtitle">The Cancer Genome Atlas (TCGA-BRCA) Deep Learning & Vision Transformer</p>
+        </div>
+      </div>
+      <div class="nav-badges">
+        <span class="badge badge-accent">TCGA-BRCA Cohort</span>
+        <span class="badge badge-info">PyTorch & ViT-B/16</span>
+        <span class="badge badge-accent">CUDA Accelerated</span>
+      </div>
+    </header>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="tab-nav">
+      <button class="tab-btn active" id="tab-detect-btn" onclick="switchTab('detect')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m10 15 5-3-5-3v6z"/></svg>
+        Inference & Explainability (XAI)
+      </button>
+      <button class="tab-btn" id="tab-benchmarks-btn" onclick="switchTab('benchmarks')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        Model Benchmarks & Evaluation
+      </button>
+    </nav>
+
+    <!-- TAB 1: Detection & Explainability -->
+    <main class="tab-content active" id="tab-detect">
+      <div class="dashboard-grid">
+        <!-- Left Panel: Input & Settings -->
+        <section class="card input-section">
+          <div class="card-header">
+            <h2 class="card-title">1. Select Deep Learning Architecture</h2>
+          </div>
+          
+          <div class="model-selector-grid">
+            <label class="model-card selected" id="card-vit">
+              <input type="radio" name="model_choice" value="vit" checked onchange="onModelChange('vit')">
+              <div class="model-info">
+                <span class="model-tag tag-vit">Transformer</span>
+                <h3>Vision Transformer (ViT-B/16)</h3>
+                <p>Self-attention over 16x16 tissue patches. Explainability via Attention Rollout.</p>
+                <div class="model-meta">85.8M params &bull; Patch Attention</div>
+              </div>
+            </label>
+
+            <label class="model-card" id="card-resnet50">
+              <input type="radio" name="model_choice" value="resnet50" onchange="onModelChange('resnet50')">
+              <div class="model-info">
+                <span class="model-tag tag-resnet">Transfer Learning</span>
+                <h3>ResNet-50</h3>
+                <p>Residual CNN with bottleneck layers. Explainability via Grad-CAM.</p>
+                <div class="model-meta">24.5M params &bull; Layer 4 CAM</div>
+              </div>
+            </label>
+
+            <label class="model-card" id="card-cnn">
+              <input type="radio" name="model_choice" value="cnn" onchange="onModelChange('cnn')">
+              <div class="model-info">
+                <span class="model-tag tag-cnn">Baseline</span>
+                <h3>Baseline CNN</h3>
+                <p>4-Stage Convolutional Benchmark with BatchNorm and Dropout.</p>
+                <div class="model-meta">1.1M params &bull; Conv4 CAM</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="card-header" style="margin-top: 1.5rem;">
+            <h2 class="card-title">2. Histopathology Tissue Input</h2>
+          </div>
+
+          <!-- Drag and Drop Upload Area -->
+          <div class="upload-dropzone" id="drop-zone">
+            <input type="file" id="file-input" accept="image/png, image/jpeg" style="display:none;">
+            <div class="dropzone-content">
+              <div class="upload-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+              </div>
+              <p class="dropzone-prompt"><strong>Click to upload</strong> or drag & drop biopsy patch</p>
+              <p class="dropzone-sub">Supports H&E stained histopathology (.png, .jpg)</p>
+            </div>
+          </div>
+
+          <!-- Quick Test Samples Gallery -->
+          <div class="samples-container">
+            <div class="samples-header">
+              <span class="samples-title">Or test with verified TCGA-BRCA cohort biopsy samples:</span>
+            </div>
+            <div class="samples-grid" id="samples-grid">
+              <div class="sample-skeleton">Loading test samples...</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="btn-analyze" onclick="triggerAnalysis()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Run Neural Inference & Explainability
+          </button>
+        </section>
+
+        <!-- Right Panel: Results & Explainability -->
+        <section class="card results-section">
+          <div class="card-header">
+            <h2 class="card-title">Analysis & Explainability Dashboard</h2>
+            <div class="status-indicator" id="status-tag">Ready</div>
+          </div>
+
+          <div id="results-placeholder" class="placeholder-state">
+            <div class="placeholder-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+              </svg>
+            </div>
+            <h3>No Tissue Patch Analyzed Yet</h3>
+            <p>Upload a histopathology biopsy image or click any of the TCGA-BRCA test samples to inspect model predictions and visual attention heatmaps.</p>
+          </div>
+
+          <div id="results-display" class="results-content" style="display:none;">
+            <!-- Prediction Banner -->
+            <div class="prediction-banner" id="prediction-banner">
+              <div class="pred-left">
+                <span class="pred-subtitle">Predicted Classification</span>
+                <h3 class="pred-class" id="result-class">Malignant</h3>
+                <span class="pred-model-label" id="result-model">Vision Transformer</span>
+              </div>
+              <div class="pred-right">
+                <div class="confidence-circle" id="conf-badge">
+                  <span class="conf-value" id="result-conf">96.4%</span>
+                  <span class="conf-label">Confidence</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Probability Meter -->
+            <div class="prob-section">
+              <div class="prob-labels">
+                <span class="label-benign">Normal Tissue: <strong id="prob-benign-val">3.6%</strong></span>
+                <span class="label-malignant">Primary Tumor: <strong id="prob-malignant-val">96.4%</strong></span>
+              </div>
+              <div class="meter-bar-container">
+                <div class="meter-fill-benign" id="meter-benign" style="width: 3.6%;"></div>
+                <div class="meter-fill-malignant" id="meter-malignant" style="width: 96.4%;"></div>
+              </div>
+            </div>
+
+            <!-- Visual Explainability Viewer -->
+            <div class="xai-container">
+              <div class="xai-header">
+                <div>
+                  <h4 class="xai-title" id="xai-title">Self-Attention Rollout Map</h4>
+                  <p class="xai-desc" id="xai-desc">Visualizing high-attention cellular regions that influenced the classification.</p>
+                </div>
+                <div class="xai-toggle-btns">
+                  <button class="btn-sm active" id="btn-view-both" onclick="setViewMode('both')">Side-by-Side</button>
+                  <button class="btn-sm" id="btn-view-overlay" onclick="setViewMode('overlay')">Attention Overlay</button>
+                  <button class="btn-sm" id="btn-view-original" onclick="setViewMode('original')">Original H&E</button>
+                </div>
+              </div>
+
+              <div class="image-viewer" id="image-viewer">
+                <div class="img-frame" id="frame-orig">
+                  <span class="frame-tag">Original Biopsy</span>
+                  <img id="img-original" src="" alt="Original Histopathology">
+                </div>
+                <div class="img-frame" id="frame-xai">
+                  <span class="frame-tag" id="tag-method">Attention Rollout</span>
+                  <img id="img-explanation" src="" alt="Explainability Heatmap">
+                </div>
+              </div>
+
+              <!-- Heatmap Colormap Legend -->
+              <div class="heatmap-legend">
+                <span>Low Model Focus</span>
+                <div class="legend-gradient"></div>
+                <span>High Model Focus (Salient Morphological Features)</span>
+              </div>
+            </div>
+
+            <!-- Morphological Insights Card -->
+            <div class="insights-card">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                Histopathological Interpretation Guide
+              </h4>
+              <p id="insight-text">
+                The heatmap indicates dense cellularity and irregular nuclear crowding characteristic of invasive ductal tissue. In malignant patches, the model places dominant attention on mitotic figures and hyperchromatic nuclei.
+              </p>
+            </div>
+
+            <!-- Clinical Disclaimer -->
+            <div class="disclaimer-card">
+              <strong>Academic Project Disclaimer:</strong> This deep learning system is developed for academic evaluation, research demonstration, and viva presentation. It does not replace clinical histopathological diagnosis by certified pathologists.
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- TAB 2: Model Benchmarks & Evaluation -->
+    <section class="tab-content" id="tab-benchmarks" style="display:none;">
+      <div class="card full-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Comparative Performance Evaluation (Held-Out Test Set)</h2>
+            <p class="card-subtitle">Empirical validation on 400 balanced TCGA-BRCA histopathology test samples (200 Solid Tissue Normal [11], 200 Primary Tumor [01]).</p>
+          </div>
+        </div>
+
+        <!-- Metrics Table -->
+        <div class="table-responsive">
+          <table class="benchmark-table" id="benchmark-table">
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>Type</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall (Sensitivity)</th>
+                <th>Specificity</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+                <th>Latency (ms)</th>
+                <th>Total Parameters</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody">
+              <tr><td colspan="10" style="text-align:center;">Loading benchmark records...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Evaluation Visuals Grid -->
+        <div class="benchmark-visuals-grid">
+          <div class="visual-card">
+            <h3>Confusion Matrices</h3>
+            <p>Class-separation comparison across Baseline CNN, ResNet-50, and ViT-B/16.</p>
+            <img src="/static/results/confusion_matrices.png" alt="Confusion Matrices" class="benchmark-img">
+          </div>
+
+          <div class="visual-card">
+            <h3>Receiver Operating Characteristic (ROC)</h3>
+            <p>True Positive Rate vs. False Positive Rate curves and AUC scores.</p>
+            <img src="/static/results/roc_curves.png" alt="ROC Curves" class="benchmark-img">
+          </div>
+
+          <div class="visual-card">
+            <h3>Training Dynamics</h3>
+            <p>Comparative learning rate convergence across training epochs.</p>
+            <img src="/static/results/loss_accuracy_curves.png" alt="Training Curves" class="benchmark-img">
+          </div>
+
+          <div class="visual-card">
+            <h3>Explainability Comparison Panel</h3>
+            <p>Side-by-side visualization of Baseline CNN, ResNet-50 Grad-CAM, and ViT Attention Rollout.</p>
+            <img src="/static/results/explainability_malignant_comparison.png" alt="XAI Comparison" class="benchmark-img">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div>
+        <strong>Breast Cancer Histopathology Detection System</strong> &bull; Clinical Decision Support Platform
+      </div>
+      <div>
+        Powered by Deep Learning, Vision Transformer & Explainable AI (Grad-CAM & Attention Rollout)
+      </div>
+    </footer>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

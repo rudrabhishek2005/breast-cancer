@@ -1,0 +1,14 @@
+{
+  "Baseline CNN": {
+    "training_time_sec": 140.42273807525635,
+    "checkpoint": "C:\\Users\\rudra\\Desktop\\MBU\\breast-cancer-detection\\models\\baseline_cnn.pth"
+  },
+  "ResNet-50": {
+    "training_time_sec": 149.1174454689026,
+    "checkpoint": "C:\\Users\\rudra\\Desktop\\MBU\\breast-cancer-detection\\models\\resnet50.pth"
+  },
+  "Vision Transformer (ViT)": {
+    "training_time_sec": 373.865163564682,
+    "checkpoint": "C:\\Users\\rudra\\Desktop\\MBU\\breast-cancer-detection\\models\\vit.pth"
+  }
+}

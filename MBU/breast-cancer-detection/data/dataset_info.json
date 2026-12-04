@@ -1,0 +1,46 @@
+{
+  "dataset_name": "The Cancer Genome Atlas Breast Invasive Carcinoma (TCGA-BRCA) Histopathology Dataset",
+  "project_id": "TCGA-BRCA",
+  "primary_site": "Breast",
+  "data_category": "Biospecimen & Digital Pathology",
+  "source": "National Cancer Institute (NCI) Genomic Data Commons (GDC) / The Cancer Imaging Archive (TCIA)",
+  "description": "Standardized H&E stained histopathological image patches derived from the TCGA-BRCA patient cohort for binary classification of Solid Tissue Normal (Benign, Code 11) vs. Primary Solid Tumor (Malignant, Code 01).",
+  "classes": [
+    "Benign (Solid Tissue Normal - 11)",
+    "Malignant (Primary Solid Tumor - 01)"
+  ],
+  "class_short": [
+    "Benign",
+    "Malignant"
+  ],
+  "magnification": "40x",
+  "patch_dimensions": "Standardized to 224x224 RGB (ImageNet normalized)",
+  "cohort_cases_represented": [
+    "TCGA-A8-A09E",
+    "TCGA-A7-A0DC",
+    "TCGA-3C-AALI",
+    "TCGA-BH-A0EA",
+    "TCGA-E2-A1IU",
+    "TCGA-AC-A3W5",
+    "TCGA-B6-A0WZ",
+    "TCGA-D8-A1X8"
+  ],
+  "split_counts": {
+    "train": {
+      "benign": 1000,
+      "malignant": 1000
+    },
+    "val": {
+      "benign": 200,
+      "malignant": 200
+    },
+    "test": {
+      "benign": 200,
+      "malignant": 200
+    }
+  },
+  "total_images": 2800,
+  "train_samples": 2000,
+  "val_samples": 400,
+  "test_samples": 400
+}

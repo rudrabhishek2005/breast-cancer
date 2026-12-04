@@ -1,0 +1,65 @@
+{
+  "Baseline CNN": {
+    "accuracy": 0.835,
+    "precision": 0.935064935064935,
+    "recall": 0.72,
+    "specificity": 0.95,
+    "f1_score": 0.8135593220338984,
+    "roc_auc": 0.921275,
+    "avg_latency_ms": 1.9498974084854126,
+    "confusion_matrix": [
+      [
+        190,
+        10
+      ],
+      [
+        56,
+        144
+      ]
+    ],
+    "total_parameters": 1438722,
+    "trainable_parameters": 1438722
+  },
+  "ResNet-50": {
+    "accuracy": 0.8275,
+    "precision": 0.8742857142857143,
+    "recall": 0.765,
+    "specificity": 0.89,
+    "f1_score": 0.816,
+    "roc_auc": 0.908975,
+    "avg_latency_ms": 1.3977700471878052,
+    "confusion_matrix": [
+      [
+        178,
+        22
+      ],
+      [
+        47,
+        153
+      ]
+    ],
+    "total_parameters": 24558146,
+    "trainable_parameters": 24558146
+  },
+  "Vision Transformer (ViT)": {
+    "accuracy": 0.83,
+    "precision": 0.8793103448275862,
+    "recall": 0.765,
+    "specificity": 0.895,
+    "f1_score": 0.8181818181818182,
+    "roc_auc": 0.905875,
+    "avg_latency_ms": 0.7369601726531982,
+    "confusion_matrix": [
+      [
+        179,
+        21
+      ],
+      [
+        47,
+        153
+      ]
+    ],
+    "total_parameters": 85996034,
+    "trainable_parameters": 85996034
+  }
+}

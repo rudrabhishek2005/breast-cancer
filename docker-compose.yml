@@ -1,0 +1,22 @@
+services:
+  hyperbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hyperbench-ml
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - APP_NAME=HyperBench AI
+      - DATABASE_URL=sqlite:////app/hyperbench.db
+      - LOKY_MAX_CPU_COUNT=4
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
