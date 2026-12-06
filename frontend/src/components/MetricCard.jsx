@@ -2,12 +2,12 @@ import React from 'react';
 
 export function MetricCard({ title, value, subtitle, gain, icon: Icon, color = 'brand' }) {
   const colorMap = {
-    brand: 'text-red-600 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900',
-    red: 'text-red-600 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900',
+    brand: 'text-green-600 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-900',
+    red: 'text-green-600 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-900',
     emerald: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-900',
-    teal: 'text-red-700 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900',
-    cyan: 'text-red-700 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900',
-    sky: 'text-red-700 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-900',
+    teal: 'text-green-700 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-900',
+    cyan: 'text-green-700 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-900',
+    sky: 'text-green-700 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-900',
     amber: 'text-amber-500 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-900',
   };
 

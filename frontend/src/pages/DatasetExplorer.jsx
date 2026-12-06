@@ -119,7 +119,7 @@ export function DatasetExplorer() {
             <h1 className="text-2xl font-black text-slate-900 dark:text-white">
               {dataset_info.name}
             </h1>
-            <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">
+            <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300">
               {dataset_info.task_type}
             </span>
           </div>
@@ -144,7 +144,7 @@ export function DatasetExplorer() {
           </div>
           <div className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60">
             <span className="text-slate-400 block text-[10px] uppercase font-mono">Target</span>
-            <span className="font-bold text-red-700 dark:text-red-400">{dataset_info.target_col}</span>
+            <span className="font-bold text-green-700 dark:text-green-400">{dataset_info.target_col}</span>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@ export function DatasetExplorer() {
           onClick={() => setActiveTab('summary')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'summary'
-              ? 'bg-red-700 text-white shadow-sm'
+              ? 'bg-green-700 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
@@ -206,7 +206,7 @@ export function DatasetExplorer() {
           onClick={() => setActiveTab('correlations')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'correlations'
-              ? 'bg-red-700 text-white shadow-sm'
+              ? 'bg-green-700 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
@@ -218,7 +218,7 @@ export function DatasetExplorer() {
           onClick={() => setActiveTab('drift')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'drift'
-              ? 'bg-red-700 text-white shadow-sm'
+              ? 'bg-green-700 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
@@ -230,7 +230,7 @@ export function DatasetExplorer() {
           onClick={() => setActiveTab('preview')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'preview'
-              ? 'bg-red-700 text-white shadow-sm'
+              ? 'bg-green-700 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
@@ -242,7 +242,7 @@ export function DatasetExplorer() {
           onClick={() => setActiveTab('upload')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
             activeTab === 'upload'
-              ? 'bg-red-700 text-white shadow-sm'
+              ? 'bg-green-700 text-white shadow-sm'
               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
           }`}
         >
@@ -476,7 +476,7 @@ export function DatasetExplorer() {
             <button
               type="submit"
               disabled={uploadLoading}
-              className="w-full py-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
+              className="w-full py-3 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-2"
             >
               {uploadLoading ? (
                 <>

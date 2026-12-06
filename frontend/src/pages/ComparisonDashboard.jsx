@@ -87,7 +87,7 @@ export function ComparisonDashboard() {
         </p>
         <button
           onClick={() => setActivePage('training')}
-          className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow-md transition-all"
+          className="px-5 py-2.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-md transition-all"
         >
           Launch Benchmark Now
         </button>
@@ -141,7 +141,7 @@ export function ComparisonDashboard() {
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Top Banner: Best Model Spotlight & AI Executive Summary */}
       {winner && (
-        <div className="p-6 sm:p-8 rounded-3xl border border-red-200 dark:border-slate-800 bg-gradient-to-br from-red-50/70 via-white to-slate-50 dark:from-[#121826] dark:via-[#121826] dark:to-[#182235]/40 shadow-xl shadow-red-950/10 relative overflow-hidden">
+        <div className="p-6 sm:p-8 rounded-3xl border border-green-200 dark:border-slate-800 bg-gradient-to-br from-green-50/70 via-white to-slate-50 dark:from-[#121826] dark:via-[#121826] dark:to-[#182235]/40 shadow-xl shadow-green-950/10 relative overflow-hidden">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
             <div className="space-y-3 max-w-3xl">
               <div className="flex items-center gap-2">
@@ -159,7 +159,7 @@ export function ComparisonDashboard() {
 
               {/* Plain-English AI Executive Summary */}
               <div className="p-4 rounded-2xl bg-white/90 dark:bg-[#182235]/70 border border-slate-200/80 dark:border-[#233048] backdrop-blur-sm text-xs leading-relaxed text-slate-700 dark:text-slate-200 font-medium space-y-1">
-                <div className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-bold uppercase text-[10px]">
+                <div className="flex items-center gap-1.5 text-green-700 dark:text-green-400 font-bold uppercase text-[10px]">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Executive Pathological Assessment</span>
                 </div>
@@ -212,7 +212,7 @@ export function ComparisonDashboard() {
 
             <button
               onClick={() => setActivePage('report')}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-semibold shadow-sm transition-colors"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-green-700 hover:bg-green-800 text-white text-xs font-semibold shadow-sm transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Executive Report</span>
@@ -268,7 +268,7 @@ export function ComparisonDashboard() {
                     }`}
                   >
                     <td className="p-3 text-center">
-                      {isFirst && <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-red-600/20 text-red-400 border border-red-500/30 text-xs font-mono font-bold">1</span>}
+                      {isFirst && <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-green-600/20 text-green-400 border border-green-500/30 text-xs font-mono font-bold">1</span>}
                       {isSecond && <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-700/40 text-slate-300 border border-slate-600/40 text-xs font-mono font-bold">2</span>}
                       {isThird && <span className="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-900/20 text-amber-400 border border-amber-700/30 text-xs font-mono font-bold">3</span>}
                       {!isFirst && !isSecond && !isThird && (
@@ -310,7 +310,7 @@ export function ComparisonDashboard() {
                           setSelectedModelRunId(r.id);
                           setActivePage('model_detail');
                         }}
-                        className="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 dark:bg-red-950/60 dark:hover:bg-red-900/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800 text-[11px] font-semibold transition-colors"
+                        className="px-2.5 py-1 rounded-lg bg-green-50 hover:bg-green-100 dark:bg-green-950/60 dark:hover:bg-green-900/60 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800 text-[11px] font-semibold transition-colors"
                       >
                         Deep Dive
                       </button>
@@ -361,7 +361,7 @@ export function ComparisonDashboard() {
                 />
                 <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
                 <Bar dataKey="Untuned" fill="#94a3b8" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="Tuned" fill="#dc2626" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="Tuned" fill="#16a34a" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

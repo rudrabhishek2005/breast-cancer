@@ -35,7 +35,7 @@ export function ThresholdExplorer({ thresholdData }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-red-600" />
+            <Sliders className="w-4 h-4 text-green-600" />
             <span>Interactive Decision Threshold Tuning</span>
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
@@ -45,7 +45,7 @@ export function ThresholdExplorer({ thresholdData }) {
 
         <div className="flex items-center gap-3">
           <span className="text-xs font-semibold text-slate-500">Threshold:</span>
-          <span className="text-lg font-black font-mono text-red-700 dark:text-red-400 px-3 py-1 rounded-xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800">
+          <span className="text-lg font-black font-mono text-green-700 dark:text-green-400 px-3 py-1 rounded-xl bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800">
             {threshold.toFixed(2)}
           </span>
         </div>
@@ -60,7 +60,7 @@ export function ThresholdExplorer({ thresholdData }) {
           step="0.05"
           value={threshold}
           onChange={(e) => setThreshold(parseFloat(e.target.value))}
-          className="w-full accent-red-600 cursor-pointer h-2 bg-slate-100 dark:bg-slate-800 rounded-lg"
+          className="w-full accent-green-600 cursor-pointer h-2 bg-slate-100 dark:bg-slate-800 rounded-lg"
         />
         <div className="flex justify-between text-[10px] text-slate-400 font-mono">
           <span>0.05 (High Recall)</span>
@@ -118,7 +118,7 @@ export function ThresholdExplorer({ thresholdData }) {
             />
             <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '5px' }} />
             <ReferenceLine x={threshold} stroke="#f59e0b" strokeWidth={2} strokeDasharray="3 3" />
-            <Line type="monotone" dataKey="precision" name="Precision" stroke="#dc2626" strokeWidth={2} dot={false} />
+            <Line type="monotone" dataKey="precision" name="Precision" stroke="#16a34a" strokeWidth={2} dot={false} />
             <Line type="monotone" dataKey="recall" name="Recall" stroke="#10b981" strokeWidth={2} dot={false} />
             <Line type="monotone" dataKey="f1" name="F1 Score" stroke="#f43f5e" strokeWidth={2} dot={false} />
           </LineChart>

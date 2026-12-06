@@ -23,27 +23,26 @@ export default {
           900: '#121826', // Primary dark card surface
           950: '#090d16', // Deep obsidian canvas
         },
-        // Clinical Red & White Oncology Palette (No AI neon colors)
+        // Clinical Green & White Oncology Palette (No AI neon colors)
         brand: {
-          50: '#fef2f2',
-          100: '#fee2e2',
-          200: '#fecaca',
-          300: '#fca5a5',
-          400: '#f87171',
-          500: '#ef4444', // Medical crimson / red
-          600: '#dc2626', // Clinical oncology primary
-          700: '#b91c1c', // Deep surgical red
-          800: '#991b1b', // Authoritative burgundy
-          900: '#7f1d1d', // Deep cardinal
-          950: '#450a0a',
+          50: '#f0fdf4',
+          100: '#dcfce7',
+          200: '#bbf7d0',
+          300: '#86efac',
+          400: '#4ade80',
+          500: '#22c55e', // Clinical green
+          600: '#16a34a', // Clinical oncology primary
+          700: '#15803d', // Deep surgical green
+          800: '#166534', // Authoritative forest green
+          900: '#14532d', // Deep emerald
+          950: '#052e16',
         },
         clinical: {
-          red: '#dc2626',
-          crimson: '#b91c1c',
-          ruby: '#991b1b',
+          green: '#16a34a',
+          emerald: '#059669',
+          forest: '#15803d',
           rose: '#f43f5e',
           slate: '#1e293b',
-          emerald: '#059669',
           alert: '#dc2626',
           success: '#16a34a',
         },

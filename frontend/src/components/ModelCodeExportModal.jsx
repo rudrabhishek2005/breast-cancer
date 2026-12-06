@@ -31,7 +31,7 @@ export function ModelCodeExportModal({ modelRunId, onClose, addToast }) {
         {/* Modal Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-red-50 dark:bg-red-950/50 text-red-600 border border-red-200 dark:border-red-900">
+            <div className="p-2 rounded-xl bg-green-50 dark:bg-green-950/50 text-green-600 border border-green-200 dark:border-green-900">
               <Code className="w-5 h-5" />
             </div>
             <div>
@@ -58,7 +58,7 @@ export function ModelCodeExportModal({ modelRunId, onClose, addToast }) {
               onClick={() => setActiveTab('curl')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'curl'
-                  ? 'bg-red-700 text-white'
+                  ? 'bg-green-700 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200'
               }`}
             >
@@ -68,7 +68,7 @@ export function ModelCodeExportModal({ modelRunId, onClose, addToast }) {
               onClick={() => setActiveTab('python_api')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'python_api'
-                  ? 'bg-red-700 text-white'
+                  ? 'bg-green-700 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200'
               }`}
             >
@@ -78,7 +78,7 @@ export function ModelCodeExportModal({ modelRunId, onClose, addToast }) {
               onClick={() => setActiveTab('python_standalone')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                 activeTab === 'python_standalone'
-                  ? 'bg-red-700 text-white'
+                  ? 'bg-green-700 text-white'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200'
               }`}
             >
@@ -96,7 +96,7 @@ export function ModelCodeExportModal({ modelRunId, onClose, addToast }) {
         </div>
 
         {/* Code display block */}
-        <pre className="p-4 rounded-xl bg-slate-950 text-red-200 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-80">
+        <pre className="p-4 rounded-xl bg-slate-950 text-green-200 font-mono text-xs overflow-x-auto border border-slate-800 leading-relaxed max-h-80">
           {currentCode}
         </pre>
 

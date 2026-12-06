@@ -72,14 +72,14 @@ export function LandingPage() {
     <div className="space-y-16 py-6 max-w-6xl mx-auto">
       {/* Hero Section */}
       <section className="text-center space-y-6 pt-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900 text-red-800 dark:text-red-300 text-xs font-bold shadow-sm">
-          <Activity className="w-4 h-4 text-red-600" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-900 text-green-800 dark:text-green-300 text-xs font-bold shadow-sm">
+          <Activity className="w-4 h-4 text-green-600" />
           <span>Clinical Oncology Automated Machine Learning & Diagnostic Benchmark</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight">
           Clinical Oncology AI with{' '}
-          <span className="text-red-700 dark:text-red-500 underline decoration-red-200 dark:decoration-red-900/60 decoration-wavy underline-offset-8">
+          <span className="text-green-700 dark:text-green-500 underline decoration-green-200 dark:decoration-green-900/60 decoration-wavy underline-offset-8">
             98.2% Diagnostic Accuracy
           </span>
         </h1>
@@ -97,7 +97,7 @@ export function LandingPage() {
               setSelectedDatasetId('breast_cancer');
               setActivePage('predict');
             }}
-            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-sm shadow-lg shadow-red-700/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-extrabold text-sm shadow-lg shadow-green-700/25 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <Microscope className="w-4 h-4" />
             <span>Biopsy Image Analyzer & Predict Studio</span>
@@ -110,9 +110,9 @@ export function LandingPage() {
               setSelectedDatasetId('breast_cancer');
               setActivePage('comparison');
             }}
-            className="flex items-center gap-2 px-5 py-3.5 rounded-xl border-2 border-red-200 dark:border-red-900/80 bg-white dark:bg-slate-900 text-red-700 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 font-bold text-sm shadow-sm transition-all hover:scale-[1.01]"
+            className="flex items-center gap-2 px-5 py-3.5 rounded-xl border-2 border-green-200 dark:border-green-900/80 bg-white dark:bg-slate-900 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-950/40 font-bold text-sm shadow-sm transition-all hover:scale-[1.01]"
           >
-            <Scale className="w-4 h-4 text-red-600" />
+            <Scale className="w-4 h-4 text-green-600" />
             <span>View 98.2% Accuracy Leaderboard</span>
           </button>
 
@@ -133,11 +133,11 @@ export function LandingPage() {
               setSelectedDatasetId('breast_cancer');
               setActivePage('comparison');
             }}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 dark:hover:border-red-800 cursor-pointer transition-all hover:shadow-md group text-center"
+            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 dark:hover:border-green-800 cursor-pointer transition-all hover:shadow-md group text-center"
           >
-            <div className="text-3xl font-black text-red-700 dark:text-red-500 group-hover:scale-105 transition-transform">98.27%</div>
+            <div className="text-3xl font-black text-green-700 dark:text-green-500 group-hover:scale-105 transition-transform">98.27%</div>
             <div className="text-xs text-slate-500 font-medium mt-1">Voting Ensemble Accuracy</div>
-            <span className="text-[10px] text-red-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[10px] text-green-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <span>Inspect Leaderboard</span>
               <ChevronRight className="w-3 h-3" />
             </span>
@@ -148,11 +148,11 @@ export function LandingPage() {
               setSelectedDatasetId('breast_cancer');
               setActivePage('comparison');
             }}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 dark:hover:border-red-800 cursor-pointer transition-all hover:shadow-md group text-center"
+            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 dark:hover:border-green-800 cursor-pointer transition-all hover:shadow-md group text-center"
           >
             <div className="text-3xl font-black text-slate-900 dark:text-white group-hover:scale-105 transition-transform">0.9991</div>
             <div className="text-xs text-slate-500 font-medium mt-1">Area Under ROC (AUC)</div>
-            <span className="text-[10px] text-red-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[10px] text-green-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <span>View ROC Curve</span>
               <ChevronRight className="w-3 h-3" />
             </span>
@@ -160,11 +160,11 @@ export function LandingPage() {
 
           <div
             onClick={() => setActivePage('predict')}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 dark:hover:border-red-800 cursor-pointer transition-all hover:shadow-md group text-center"
+            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 dark:hover:border-green-800 cursor-pointer transition-all hover:shadow-md group text-center"
           >
             <div className="text-3xl font-black text-slate-900 dark:text-white group-hover:scale-105 transition-transform">&lt; 0.37 ms</div>
             <div className="text-xs text-slate-500 font-medium mt-1">Inference Latency</div>
-            <span className="text-[10px] text-red-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[10px] text-green-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <span>Test Real-Time</span>
               <ChevronRight className="w-3 h-3" />
             </span>
@@ -172,11 +172,11 @@ export function LandingPage() {
 
           <div
             onClick={() => setActivePage('methodology')}
-            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 dark:hover:border-red-800 cursor-pointer transition-all hover:shadow-md group text-center"
+            className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 dark:hover:border-green-800 cursor-pointer transition-all hover:shadow-md group text-center"
           >
             <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 group-hover:scale-105 transition-transform">p &lt; 0.01</div>
             <div className="text-xs text-slate-500 font-medium mt-1">Hypothesis Significance</div>
-            <span className="text-[10px] text-red-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            <span className="text-[10px] text-green-600 font-bold flex items-center justify-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
               <span>Stats Calculator</span>
               <ChevronRight className="w-3 h-3" />
             </span>
@@ -189,7 +189,7 @@ export function LandingPage() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div>
             <div className="flex items-center gap-2">
-              <Microscope className="w-5 h-5 text-red-600" />
+              <Microscope className="w-5 h-5 text-green-600" />
               <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Digitized Biopsy Histopathology Specimen Gallery
               </h2>
@@ -204,7 +204,7 @@ export function LandingPage() {
               setSelectedDatasetId('breast_cancer');
               setActivePage('predict');
             }}
-            className="text-xs font-bold text-red-700 dark:text-red-400 hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
           >
             <span>Open Biopsy Predict Studio</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export function LandingPage() {
                     <span
                       className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-sm ${
                         isMalignant
-                          ? 'bg-red-600 text-white'
+                          ? 'bg-green-600 text-white'
                           : 'bg-emerald-600 text-white'
                       }`}
                     >
@@ -252,7 +252,7 @@ export function LandingPage() {
                   onClick={() => handleInspectSample(sample.id)}
                   className={`w-full py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                     isMalignant
-                      ? 'bg-red-50 hover:bg-red-100 text-red-800 dark:bg-red-950/60 dark:hover:bg-red-900/60 dark:text-red-200 border border-red-200 dark:border-red-900'
+                      ? 'bg-green-50 hover:bg-green-100 text-green-800 dark:bg-green-950/60 dark:hover:bg-green-900/60 dark:text-green-200 border border-green-200 dark:border-green-900'
                       : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-900'
                   }`}
                 >
@@ -275,7 +275,7 @@ export function LandingPage() {
           <button
             type="button"
             onClick={() => setActivePage('eda')}
-            className="text-xs font-bold text-red-700 dark:text-red-400 hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
           >
             <span>Upload Custom CSV</span>
             <ArrowRight className="w-3 h-3" />
@@ -290,7 +290,7 @@ export function LandingPage() {
                 key={ds.id}
                 className={`p-6 rounded-2xl border bg-white dark:bg-slate-900 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col justify-between ${
                   isCancer
-                    ? 'border-red-500 ring-2 ring-red-500/20'
+                    ? 'border-green-500 ring-2 ring-green-500/20'
                     : 'border-slate-200 dark:border-slate-800 hover:border-slate-300'
                 }`}
                 onClick={() => {
@@ -309,7 +309,7 @@ export function LandingPage() {
                   </div>
 
                   <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    {isCancer && <Dna className="w-4 h-4 text-red-600 shrink-0" />}
+                    {isCancer && <Dna className="w-4 h-4 text-green-600 shrink-0" />}
                     <span>{ds.name}</span>
                   </h3>
                   <p className="text-xs text-slate-500 line-clamp-3 leading-relaxed">
@@ -317,7 +317,7 @@ export function LandingPage() {
                   </p>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-red-700 dark:text-red-400">
+                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-green-700 dark:text-green-400">
                   <span>Target: {ds.target_col}</span>
                   <div className="flex items-center gap-1">
                     <span>{isCancer ? '98.2% Leaderboard' : 'Leaderboard'}</span>
@@ -342,16 +342,16 @@ export function LandingPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div
             onClick={() => setActivePage('methodology')}
-            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 cursor-pointer transition-all space-y-3 group"
+            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 cursor-pointer transition-all space-y-3 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 flex items-center justify-center text-red-700 dark:text-red-400 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-900 flex items-center justify-center text-green-700 dark:text-green-400 group-hover:scale-110 transition-transform">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Zero-Leakage Preprocessing</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               Nuclear feature scaling and robust median imputation are fit strictly inside training folds during stratified cross-validation, guaranteeing zero test set data leakage.
             </p>
-            <div className="text-xs font-bold text-red-600 flex items-center gap-1 pt-1">
+            <div className="text-xs font-bold text-green-600 flex items-center gap-1 pt-1">
               <span>Read Mathematical Proof</span>
               <ArrowRight className="w-3 h-3" />
             </div>
@@ -359,16 +359,16 @@ export function LandingPage() {
 
           <div
             onClick={() => setActivePage('methodology')}
-            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 cursor-pointer transition-all space-y-3 group"
+            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 cursor-pointer transition-all space-y-3 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 flex items-center justify-center text-red-700 dark:text-red-400 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-900 flex items-center justify-center text-green-700 dark:text-green-400 group-hover:scale-110 transition-transform">
               <Scale className="w-5 h-5" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Paired Hypothesis Testing</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               Paired Student's t-test and Wilcoxon signed-rank tests over identical CV fold test scores verify whether diagnostic superiority over baselines is statistically significant (p &lt; 0.05).
             </p>
-            <div className="text-xs font-bold text-red-600 flex items-center gap-1 pt-1">
+            <div className="text-xs font-bold text-green-600 flex items-center gap-1 pt-1">
               <span>Launch Hypothesis Calculator</span>
               <ArrowRight className="w-3 h-3" />
             </div>
@@ -376,16 +376,16 @@ export function LandingPage() {
 
           <div
             onClick={() => setActivePage('predict')}
-            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-red-300 cursor-pointer transition-all space-y-3 group"
+            className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm hover:border-green-300 cursor-pointer transition-all space-y-3 group"
           >
-            <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 flex items-center justify-center text-red-700 dark:text-red-400 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-900 flex items-center justify-center text-green-700 dark:text-green-400 group-hover:scale-110 transition-transform">
               <BrainCircuit className="w-5 h-5" />
             </div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Pathologist Explainable AI (XAI)</h3>
             <p className="text-xs text-slate-500 leading-relaxed">
               TreeSHAP and local waterfall attribution plots explain exact nuclear morphological drivers (concave points, perimeter, area) that influence malignant classification.
             </p>
-            <div className="text-xs font-bold text-red-600 flex items-center gap-1 pt-1">
+            <div className="text-xs font-bold text-green-600 flex items-center gap-1 pt-1">
               <span>Try Interactive SHAP Studio</span>
               <ArrowRight className="w-3 h-3" />
             </div>
@@ -397,7 +397,7 @@ export function LandingPage() {
           <button
             type="button"
             onClick={() => setActivePage('methodology')}
-            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-xs shadow-md shadow-red-900/20 transition-all hover:scale-[1.02] active:scale-95"
+            className="flex items-center gap-2 px-6 py-3.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-extrabold text-xs shadow-md shadow-green-900/20 transition-all hover:scale-[1.02] active:scale-95"
           >
             <BookOpen className="w-4 h-4" />
             <span>Explore Scientific Methodology & Interactive Significance Tool</span>

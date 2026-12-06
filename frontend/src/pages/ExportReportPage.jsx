@@ -49,7 +49,7 @@ export function ExportReportPage() {
         <p className="text-sm font-medium text-slate-500">No active experiment to generate a report from.</p>
         <button
           onClick={() => setActivePage('comparison')}
-          className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold"
+          className="px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white text-xs font-bold"
         >
           Go to Leaderboard
         </button>
@@ -98,7 +98,7 @@ export function ExportReportPage() {
 
           <button
             onClick={() => window.print()}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-md hover:scale-105 transition-all"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-green-700 hover:bg-green-800 text-white text-xs font-bold shadow-md hover:scale-105 transition-all"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print / Save PDF</span>

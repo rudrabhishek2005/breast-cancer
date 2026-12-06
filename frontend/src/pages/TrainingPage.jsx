@@ -247,8 +247,8 @@ export function TrainingPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#121826] shadow-sm">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300 border border-red-200 dark:border-red-900/50">
-              <Sliders className="w-3 h-3 text-red-600" />
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300 border border-green-200 dark:border-green-900/50">
+              <Sliders className="w-3 h-3 text-green-600" />
               Automated Hyperparameter Optimization
             </span>
           </div>
@@ -272,7 +272,7 @@ export function TrainingPage() {
             className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs text-white shadow-lg transition-all ${
               isTraining
                 ? 'bg-slate-400 cursor-not-allowed'
-                : 'bg-red-700 hover:bg-red-800 shadow-red-900/20 hover:scale-105 active:scale-95'
+                : 'bg-green-700 hover:bg-green-800 shadow-green-900/20 hover:scale-105 active:scale-95'
             }`}
           >
             {isTraining ? (
@@ -303,7 +303,7 @@ export function TrainingPage() {
               <button
                 type="button"
                 onClick={() => setSelectedModels(ALL_MODELS.map(m => m.id))}
-                className="text-[11px] font-semibold text-red-600 dark:text-red-400 hover:underline"
+                className="text-[11px] font-semibold text-green-600 dark:text-green-400 hover:underline"
               >
                 Select All
               </button>
@@ -318,7 +318,7 @@ export function TrainingPage() {
                     onClick={() => !isTraining && toggleModel(m.id)}
                     className={`flex items-center justify-between p-3 rounded-xl border text-xs cursor-pointer transition-all ${
                       isChecked
-                        ? 'border-red-500 bg-red-50/70 dark:bg-red-950/40 text-slate-900 dark:text-white'
+                        ? 'border-green-500 bg-green-50/70 dark:bg-green-950/40 text-slate-900 dark:text-white'
                         : 'border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800/40'
                     } ${isTraining ? 'opacity-60 cursor-not-allowed' : ''}`}
                   >
@@ -328,7 +328,7 @@ export function TrainingPage() {
                         checked={isChecked}
                         onChange={() => {}}
                         disabled={isTraining}
-                        className="rounded text-red-600 focus:ring-red-500 w-4 h-4"
+                        className="rounded text-green-600 focus:ring-green-500 w-4 h-4"
                       />
                       <span className="font-semibold">{m.label}</span>
                     </div>
@@ -351,7 +351,7 @@ export function TrainingPage() {
               <div>
                 <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   <span>Optuna Trials / Model:</span>
-                  <span className="font-mono text-red-600 dark:text-red-400 font-bold">{nTrials} trials</span>
+                  <span className="font-mono text-green-600 dark:text-green-400 font-bold">{nTrials} trials</span>
                 </div>
                 <input
                   type="range"
@@ -361,7 +361,7 @@ export function TrainingPage() {
                   value={nTrials}
                   disabled={isTraining}
                   onChange={(e) => setNTrials(parseInt(e.target.value))}
-                  className="w-full accent-red-600 cursor-pointer"
+                  className="w-full accent-green-600 cursor-pointer"
                 />
                 <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-0.5">
                   <span>10 (Fast)</span>
@@ -373,7 +373,7 @@ export function TrainingPage() {
               <div>
                 <div className="flex justify-between font-semibold text-slate-700 dark:text-slate-300 mb-1">
                   <span>Cross-Validation Folds:</span>
-                  <span className="font-mono text-red-600 dark:text-red-400 font-bold">{cvFolds}-fold Stratified CV</span>
+                  <span className="font-mono text-green-600 dark:text-green-400 font-bold">{cvFolds}-fold Stratified CV</span>
                 </div>
                 <input
                   type="range"
@@ -383,7 +383,7 @@ export function TrainingPage() {
                   value={cvFolds}
                   disabled={isTraining}
                   onChange={(e) => setCvFolds(parseInt(e.target.value))}
-                  className="w-full accent-red-600 cursor-pointer"
+                  className="w-full accent-green-600 cursor-pointer"
                 />
               </div>
 
@@ -394,7 +394,7 @@ export function TrainingPage() {
                   checked={includeEnsemble}
                   disabled={isTraining}
                   onChange={(e) => setIncludeEnsemble(e.target.checked)}
-                  className="rounded text-red-600 focus:ring-red-500 w-4 h-4"
+                  className="rounded text-green-600 focus:ring-green-500 w-4 h-4"
                 />
               </div>
             </div>
@@ -408,13 +408,13 @@ export function TrainingPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className={`w-2.5 h-2.5 rounded-full ${
-                  isTraining ? 'bg-red-500 animate-ping' : trainingComplete ? 'bg-emerald-500' : 'bg-slate-400'
+                  isTraining ? 'bg-green-500 animate-ping' : trainingComplete ? 'bg-emerald-500' : 'bg-slate-400'
                 }`} />
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                   Status: {currentStage}
                 </span>
               </div>
-              <span className="text-sm font-mono font-black text-red-700 dark:text-red-400">
+              <span className="text-sm font-mono font-black text-green-700 dark:text-green-400">
                 {progressPct}%
               </span>
             </div>
@@ -422,7 +422,7 @@ export function TrainingPage() {
             {/* Progress Bar */}
             <div className="w-full bg-slate-100 dark:bg-slate-800 h-3 rounded-full overflow-hidden">
               <div
-                className="bg-gradient-to-r from-red-600 via-rose-600 to-red-700 h-full rounded-full transition-all duration-300 shadow-sm"
+                className="bg-gradient-to-r from-green-600 via-rose-600 to-green-700 h-full rounded-full transition-all duration-300 shadow-sm"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
@@ -444,21 +444,21 @@ export function TrainingPage() {
 
             {trainingComplete && (
               <div className="pt-2">
-                <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
+                <div className="p-4 rounded-xl bg-green-50 dark:bg-green-950/40 border border-green-200 dark:border-green-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
                   <div className="flex items-center gap-2.5">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
                     <div>
-                      <h4 className="font-bold text-xs text-red-950 dark:text-red-200">
+                      <h4 className="font-bold text-xs text-green-950 dark:text-green-200">
                         100% Benchmark Complete & Verified
                       </h4>
-                      <p className="text-[11px] text-red-800 dark:text-red-300">
+                      <p className="text-[11px] text-green-800 dark:text-green-300">
                         All models successfully trained, Optuna tuned, and verified with 5-fold cross-validation.
                       </p>
                     </div>
                   </div>
                   <button
                     onClick={() => setActivePage('comparison')}
-                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow-md shadow-red-900/10 transition-all hover:scale-105 shrink-0"
+                    className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-md shadow-green-900/10 transition-all hover:scale-105 shrink-0"
                   >
                     <span>View Leaderboard</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -496,9 +496,9 @@ export function TrainingPage() {
                     type="monotone"
                     dataKey="value"
                     name="Score"
-                    stroke="#dc2626"
+                    stroke="#16a34a"
                     strokeWidth={1.5}
-                    dot={{ r: 2.5, fill: '#dc2626' }}
+                    dot={{ r: 2.5, fill: '#16a34a' }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -512,7 +512,7 @@ export function TrainingPage() {
                 <Terminal className="w-4 h-4 text-emerald-400" />
                 <span>Clinical ML Benchmark Telemetry Console</span>
               </div>
-              <span className="text-[10px] text-red-400 font-bold">100% RELIABILITY STREAM</span>
+              <span className="text-[10px] text-green-400 font-bold">100% RELIABILITY STREAM</span>
             </div>
 
             <div className="h-48 overflow-y-auto font-mono text-[11px] space-y-1 pr-2 text-slate-300">
@@ -524,7 +524,7 @@ export function TrainingPage() {
                     {line.startsWith('[SUCCESS]') && <span className="text-emerald-400">{line}</span>}
                     {line.startsWith('[STAGE]') && <span className="text-amber-400">{line}</span>}
                     {line.startsWith('[ERROR]') && <span className="text-rose-400 font-bold">{line}</span>}
-                    {line.startsWith('[FINISHED]') && <span className="text-red-400 font-bold">{line}</span>}
+                    {line.startsWith('[FINISHED]') && <span className="text-green-400 font-bold">{line}</span>}
                     {line.startsWith('[WINNER]') && <span className="text-emerald-300 font-black">{line}</span>}
                     {line.startsWith('[LOG]') && <span className="text-slate-400">{line}</span>}
                     {line.startsWith('[INFO]') && <span className="text-slate-300">{line}</span>}

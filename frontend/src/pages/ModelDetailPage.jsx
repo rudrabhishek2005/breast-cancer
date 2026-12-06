@@ -78,7 +78,7 @@ export function ModelDetailPage() {
         </p>
         <button
           onClick={() => setActivePage('comparison')}
-          className="px-5 py-2.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow-md transition-all"
+          className="px-5 py-2.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-md transition-all"
         >
           Return to Leaderboard
         </button>
@@ -121,7 +121,7 @@ export function ModelDetailPage() {
             <h1 className="text-2xl font-black text-slate-900 dark:text-white">
               {run_info.display_name}
             </h1>
-            <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300">
+            <span className="text-xs font-mono font-bold uppercase px-2 py-0.5 rounded bg-green-100 text-green-800 dark:bg-green-950/60 dark:text-green-300">
               {task_type}
             </span>
           </div>
@@ -136,14 +136,14 @@ export function ModelDetailPage() {
             onClick={() => setShowExportModal(true)}
             className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-xs shadow-sm transition-all"
           >
-            <Code className="w-4 h-4 text-red-600" />
+            <Code className="w-4 h-4 text-green-600" />
             <span>Deploy & API Snippet</span>
           </button>
 
           <a
             href={api.downloadModelUrl(run_info.id)}
             download
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-md transition-all hover:scale-105"
           >
             <Download className="w-4 h-4" />
             <span>Download Model (.joblib)</span>
@@ -249,7 +249,7 @@ export function ModelDetailPage() {
                   fontSize: '11px'
                 }}
               />
-              <Bar dataKey="score" fill="#dc2626" radius={[0, 4, 4, 0]} />
+              <Bar dataKey="score" fill="#16a34a" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

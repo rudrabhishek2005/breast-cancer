@@ -170,8 +170,8 @@ study.optimize(lambda trial: objective(trial, X, y), n_trials=50)`;
     <div className="space-y-8 max-w-6xl mx-auto py-2">
       {/* Page Title & Clinical Subtitle */}
       <div className="space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-300 text-xs font-semibold">
-          <BookOpen className="w-3.5 h-3.5 text-red-600" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800 text-green-800 dark:text-green-300 text-xs font-semibold">
+          <BookOpen className="w-3.5 h-3.5 text-green-600" />
           <span>Scientific Rigor & Clinical Validation Architecture</span>
         </div>
         <h1 className="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -201,7 +201,7 @@ study.optimize(lambda trial: objective(trial, X, y), n_trials=50)`;
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl whitespace-nowrap transition-all ${
                 isActive
-                  ? 'bg-red-700 text-white shadow-sm'
+                  ? 'bg-green-700 text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
@@ -209,7 +209,7 @@ study.optimize(lambda trial: objective(trial, X, y), n_trials=50)`;
               <span>{tab.label}</span>
               {tab.badge && (
                 <span className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-bold uppercase ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-red-50 dark:bg-red-950/60 text-red-700 dark:text-red-300'
+                  isActive ? 'bg-white/20 text-white' : 'bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-300'
                 }`}>
                   {tab.badge}
                 </span>
@@ -431,7 +431,7 @@ study.optimize(lambda trial: objective(trial, X, y), n_trials=50)`;
                     onClick={() => loadPreset(key)}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all ${
                       activePreset === key
-                        ? 'bg-red-700 text-white shadow-sm'
+                        ? 'bg-green-700 text-white shadow-sm'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200'
                     }`}
                   >

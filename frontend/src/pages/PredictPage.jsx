@@ -331,12 +331,12 @@ export function PredictPage() {
       {/* Header & Sub-tab Switcher - White & Red Palette */}
       <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-50 text-red-800 dark:bg-red-950/60 dark:text-red-300 text-[11px] font-bold border border-red-200 dark:border-red-900 mb-2">
-            <Activity className="w-3.5 h-3.5 text-red-600" />
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-50 text-green-800 dark:bg-green-950/60 dark:text-green-300 text-[11px] font-bold border border-green-200 dark:border-green-900 mb-2">
+            <Activity className="w-3.5 h-3.5 text-green-600" />
             <span>Diagnostic Oncology & Pathological AI</span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Microscope className="w-6 h-6 text-red-600" />
+            <Microscope className="w-6 h-6 text-green-600" />
             <span>Clinical Inference, Explainable AI & Treatment Recommendations</span>
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -351,7 +351,7 @@ export function PredictPage() {
             onClick={() => setActiveTab('image')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'image'
-                ? 'bg-red-700 text-white shadow-sm'
+                ? 'bg-green-700 text-white shadow-sm'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700'
             }`}
           >
@@ -363,7 +363,7 @@ export function PredictPage() {
             onClick={() => setActiveTab('tabular')}
             className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-bold transition-all ${
               activeTab === 'tabular'
-                ? 'bg-red-700 text-white shadow-sm'
+                ? 'bg-green-700 text-white shadow-sm'
                 : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-700'
             }`}
           >
@@ -382,7 +382,7 @@ export function PredictPage() {
           <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-red-100 dark:bg-red-950/80 flex items-center justify-center text-red-600">
+                <div className="w-8 h-8 rounded-lg bg-green-100 dark:bg-green-950/80 flex items-center justify-center text-green-600">
                   <Upload className="w-4 h-4" />
                 </div>
                 <div>
@@ -402,7 +402,7 @@ export function PredictPage() {
                   onClick={handleClearSpecimen}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 transition-colors"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-red-600" />
+                  <RotateCcw className="w-3.5 h-3.5 text-green-600" />
                   <span>Upload Different Slide</span>
                 </button>
               )}
@@ -431,8 +431,8 @@ export function PredictPage() {
                   }}
                   className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all flex flex-col items-center justify-center min-h-[170px] ${
                     uploadedFile || imagePreviewUrl
-                      ? 'border-red-500/80 bg-red-50/20 dark:bg-red-950/10'
-                      : 'border-slate-300 dark:border-slate-700 hover:border-red-500 dark:hover:border-red-600 bg-slate-50/60 dark:bg-slate-800/30 hover:bg-red-50/20'
+                      ? 'border-green-500/80 bg-green-50/20 dark:bg-green-950/10'
+                      : 'border-slate-300 dark:border-slate-700 hover:border-green-500 dark:hover:border-green-600 bg-slate-50/60 dark:bg-slate-800/30 hover:bg-green-50/20'
                   }`}
                 >
                   {imagePreviewUrl ? (
@@ -440,7 +440,7 @@ export function PredictPage() {
                       <img
                         src={imagePreviewUrl}
                         alt="Selected Specimen"
-                        className="w-16 h-16 rounded-xl object-cover border-2 border-red-500/50 shadow-md flex-shrink-0"
+                        className="w-16 h-16 rounded-xl object-cover border-2 border-green-500/50 shadow-md flex-shrink-0"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
@@ -450,14 +450,14 @@ export function PredictPage() {
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                           {uploadedFile ? `${(uploadedFile.size / 1024).toFixed(1)} KB • Ready for automated segmentation` : 'Reference benchmark specimen selected'}
                         </div>
-                        <span className="inline-block mt-1.5 text-[10px] font-mono font-semibold text-red-600 dark:text-red-400 hover:underline">
+                        <span className="inline-block mt-1.5 text-[10px] font-mono font-semibold text-green-600 dark:text-green-400 hover:underline">
                           Click to replace image
                         </span>
                       </div>
                     </div>
                   ) : (
                     <div className="space-y-2">
-                      <div className="w-12 h-12 mx-auto rounded-full bg-red-100 dark:bg-red-900/40 flex items-center justify-center text-red-600 dark:text-red-300 transition-transform hover:scale-110">
+                      <div className="w-12 h-12 mx-auto rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center text-green-600 dark:text-green-300 transition-transform hover:scale-110">
                         <Microscope className="w-6 h-6" />
                       </div>
                       <div>
@@ -481,7 +481,7 @@ export function PredictPage() {
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                      <Zap className="w-3.5 h-3.5 text-red-600" />
+                      <Zap className="w-3.5 h-3.5 text-green-600" />
                       <span>Inference Model Engine:</span>
                     </span>
                     <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
@@ -504,7 +504,7 @@ export function PredictPage() {
                     <select
                       value={selectedPresetId || ''}
                       onChange={(e) => handleSelectPreset(e.target.value)}
-                      className="w-full py-1.5 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-red-600"
+                      className="w-full py-1.5 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-green-600"
                     >
                       <option value="">-- Choose a benchmark slide (Optional) --</option>
                       {presets.map(p => (
@@ -522,7 +522,7 @@ export function PredictPage() {
                     onClick={() => fileInputRef.current?.click()}
                     className="flex-1 py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    <Upload className="w-3.5 h-3.5 text-red-600" />
+                    <Upload className="w-3.5 h-3.5 text-green-600" />
                     <span>Browse File</span>
                   </button>
 
@@ -530,7 +530,7 @@ export function PredictPage() {
                     type="button"
                     onClick={() => runImageAnalysis()}
                     disabled={analyzingImage || (!uploadedFile && !selectedPresetId)}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-red-700 hover:bg-red-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     {analyzingImage ? (
                       <>
@@ -551,8 +551,8 @@ export function PredictPage() {
 
           {/* Analyzing Progress State */}
           {analyzingImage && (
-            <div className="p-8 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/40 dark:bg-red-950/20 text-center space-y-3 animate-pulse">
-              <div className="w-12 h-12 mx-auto rounded-full bg-red-100 dark:bg-red-900/60 flex items-center justify-center text-red-600">
+            <div className="p-8 rounded-2xl border border-green-200 dark:border-green-900/60 bg-green-50/40 dark:bg-green-950/20 text-center space-y-3 animate-pulse">
+              <div className="w-12 h-12 mx-auto rounded-full bg-green-100 dark:bg-green-900/60 flex items-center justify-center text-green-600">
                 <RefreshCw className="w-6 h-6 animate-spin" />
               </div>
               <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -567,7 +567,7 @@ export function PredictPage() {
           {/* Clean Onboarding Empty State - Shown When No Image Has Been Analyzed Yet */}
           {!imageReport && !analyzingImage && (
             <div className="p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm text-center space-y-6">
-              <div className="w-16 h-16 mx-auto rounded-2xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 flex items-center justify-center text-red-600 dark:text-red-400">
+              <div className="w-16 h-16 mx-auto rounded-2xl bg-green-50 dark:bg-green-950/50 border border-green-200 dark:border-green-900 flex items-center justify-center text-green-600 dark:text-green-400">
                 <Microscope className="w-8 h-8" />
               </div>
 
@@ -584,7 +584,7 @@ export function PredictPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-3xl mx-auto pt-2 text-left">
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                    <Crosshair className="w-4 h-4 text-red-600" />
+                    <Crosshair className="w-4 h-4 text-green-600" />
                     <span>Computer Vision Contours</span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -594,7 +594,7 @@ export function PredictPage() {
 
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                    <Activity className="w-4 h-4 text-red-600" />
+                    <Activity className="w-4 h-4 text-green-600" />
                     <span>30 Wisconsin Cytometrics</span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -604,7 +604,7 @@ export function PredictPage() {
 
                 <div className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/30 space-y-1.5">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                    <Stethoscope className="w-4 h-4 text-red-600" />
+                    <Stethoscope className="w-4 h-4 text-green-600" />
                     <span>Clinical Recommendations</span>
                   </div>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -624,13 +624,13 @@ export function PredictPage() {
                 <div className="lg:col-span-5 space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                      <Crosshair className="w-3.5 h-3.5 text-red-600" />
+                      <Crosshair className="w-3.5 h-3.5 text-green-600" />
                       <span>Digitized Specimen (H&E Stain 400x)</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => setShowSegmentedOverlay(!showSegmentedOverlay)}
-                      className="text-[11px] font-bold text-red-700 dark:text-red-400 hover:underline flex items-center gap-1"
+                      className="text-[11px] font-bold text-green-700 dark:text-green-400 hover:underline flex items-center gap-1"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span>{showSegmentedOverlay ? 'Show Raw Slide' : 'Show AI Nuclei Overlay'}</span>
@@ -645,7 +645,7 @@ export function PredictPage() {
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     {/* Reticle HUD Info */}
-                    <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/85 backdrop-blur-md border border-slate-700 text-[10px] font-mono text-red-300 font-bold">
+                    <div className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-slate-900/85 backdrop-blur-md border border-slate-700 text-[10px] font-mono text-green-300 font-bold">
                       FOV: {imageReport.image_dimensions} • Optical 400x
                     </div>
                     <div className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded bg-slate-900/85 backdrop-blur-md border border-slate-700 text-[10px] font-mono text-emerald-300 font-bold">
@@ -658,7 +658,7 @@ export function PredictPage() {
                 <div className="lg:col-span-7 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                      <Stethoscope className="w-3.5 h-3.5 text-red-600" />
+                      <Stethoscope className="w-3.5 h-3.5 text-green-600" />
                       <span>Automated Pathological Evaluation</span>
                     </span>
                     <div className="flex items-center gap-3">
@@ -669,7 +669,7 @@ export function PredictPage() {
                       <button
                         type="button"
                         onClick={handlePrintReport}
-                        className="flex items-center gap-1 text-[11px] font-bold text-red-700 dark:text-red-400 hover:underline"
+                        className="flex items-center gap-1 text-[11px] font-bold text-green-700 dark:text-green-400 hover:underline"
                       >
                         <Printer className="w-3 h-3" />
                         <span>Print Consultation Report</span>
@@ -680,14 +680,14 @@ export function PredictPage() {
                   {/* Primary Diagnosis Hero Badge */}
                   <div className={`p-5 rounded-2xl border ${
                     imageReport.diagnosis === 'Malignant'
-                      ? 'border-red-300 dark:border-red-900 bg-red-50/70 dark:bg-red-950/40 text-red-950 dark:text-red-100'
+                      ? 'border-green-300 dark:border-green-900 bg-green-50/70 dark:bg-green-950/40 text-green-950 dark:text-green-100'
                       : 'border-emerald-300 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100'
                   }`}>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2">
                           {imageReport.diagnosis === 'Malignant' ? (
-                            <ShieldAlert className="w-7 h-7 text-red-600" />
+                            <ShieldAlert className="w-7 h-7 text-green-600" />
                           ) : (
                             <ShieldCheck className="w-7 h-7 text-emerald-600" />
                           )}
@@ -696,12 +696,12 @@ export function PredictPage() {
                           </span>
                         </div>
                         <div className="text-xs font-bold text-slate-700 dark:text-slate-300 mt-1.5">
-                          Classification Confidence: <span className="text-red-700 dark:text-red-400 font-extrabold">{imageReport.confidence_grade}</span>
+                          Classification Confidence: <span className="text-green-700 dark:text-green-400 font-extrabold">{imageReport.confidence_grade}</span>
                         </div>
                       </div>
 
                       <div className="text-right">
-                        <div className="text-3xl font-black font-mono text-red-700 dark:text-red-400">
+                        <div className="text-3xl font-black font-mono text-green-700 dark:text-green-400">
                           {imageReport.diagnosis === 'Malignant'
                             ? `${(imageReport.malignancy_probability * 100).toFixed(1)}%`
                             : `${(imageReport.benign_probability * 100).toFixed(1)}%`}
@@ -734,7 +734,7 @@ export function PredictPage() {
               {/* In-Depth Problem Explanation & Pathology Assessment */}
               <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
                 <div className="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-                  <FileText className="w-5 h-5 text-red-600" />
+                  <FileText className="w-5 h-5 text-green-600" />
                   <div>
                     <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                       Comprehensive Clinical Pathology Report & Cellular Problem Explanation
@@ -745,7 +745,7 @@ export function PredictPage() {
 
                 {/* Narrative Assessment */}
                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/80 space-y-2">
-                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-red-700 dark:text-red-400 flex items-center gap-1.5">
+                  <div className="text-xs font-mono font-bold uppercase tracking-wider text-green-700 dark:text-green-400 flex items-center gap-1.5">
                     <Activity className="w-3.5 h-3.5" />
                     <span>Pathological Assessment & Pathophysiology</span>
                   </div>
@@ -766,7 +766,7 @@ export function PredictPage() {
                         className="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex items-start gap-2.5 text-xs text-slate-700 dark:text-slate-300"
                       >
                         <span className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
-                          imageReport.diagnosis === 'Malignant' ? 'bg-red-600' : 'bg-emerald-600'
+                          imageReport.diagnosis === 'Malignant' ? 'bg-green-600' : 'bg-emerald-600'
                         }`} />
                         <span className="leading-relaxed">{finding}</span>
                       </div>
@@ -778,14 +778,14 @@ export function PredictPage() {
               {/* ========================================================================= */}
               {/* EXPLAINABLE AI (XAI): COUNTERFACTUAL WHAT-IF SIMULATOR                     */}
               {/* ========================================================================= */}
-              <div className="p-6 rounded-2xl border-2 border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-900 shadow-sm space-y-5">
+              <div className="p-6 rounded-2xl border-2 border-green-200 dark:border-green-900/60 bg-white dark:bg-slate-900 shadow-sm space-y-5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="w-5 h-5 text-red-600" />
+                    <SlidersHorizontal className="w-5 h-5 text-green-600" />
                     <div>
                       <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                         <span>Explainable AI (XAI) — Counterfactual What-If Simulation Engine</span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300 font-bold">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300 font-bold">
                           Interactive
                         </span>
                       </h3>
@@ -822,7 +822,7 @@ export function PredictPage() {
                     <div className="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          Mean Nuclear Radius: <span className="font-mono text-red-700 dark:text-red-400 font-extrabold">{simulatedRadius.toFixed(2)} µm</span>
+                          Mean Nuclear Radius: <span className="font-mono text-green-700 dark:text-green-400 font-extrabold">{simulatedRadius.toFixed(2)} µm</span>
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono">Normal: 8.5 – 12.5 µm</span>
                       </div>
@@ -833,7 +833,7 @@ export function PredictPage() {
                         step="0.1"
                         value={simulatedRadius}
                         onChange={(e) => handleSimRadiusChange(e.target.value)}
-                        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-red-600"
+                        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-green-600"
                       />
                     </div>
 
@@ -841,7 +841,7 @@ export function PredictPage() {
                     <div className="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          Nuclear Membrane Concavity: <span className="font-mono text-red-700 dark:text-red-400 font-extrabold">{simulatedConcavity.toFixed(3)}</span>
+                          Nuclear Membrane Concavity: <span className="font-mono text-green-700 dark:text-green-400 font-extrabold">{simulatedConcavity.toFixed(3)}</span>
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono">Normal: &lt; 0.050</span>
                       </div>
@@ -852,7 +852,7 @@ export function PredictPage() {
                         step="0.005"
                         value={simulatedConcavity}
                         onChange={(e) => handleSimConcavityChange(e.target.value)}
-                        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-red-600"
+                        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-green-600"
                       />
                     </div>
 
@@ -860,7 +860,7 @@ export function PredictPage() {
                     <div className="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-1.5">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-slate-800 dark:text-slate-200">
-                          Chromatin Optical Texture: <span className="font-mono text-red-700 dark:text-red-400 font-extrabold">{simulatedTexture.toFixed(2)} units</span>
+                          Chromatin Optical Texture: <span className="font-mono text-green-700 dark:text-green-400 font-extrabold">{simulatedTexture.toFixed(2)} units</span>
                         </span>
                         <span className="text-[10px] text-slate-400 font-mono">Normal: 10.0 – 17.0 units</span>
                       </div>
@@ -871,7 +871,7 @@ export function PredictPage() {
                         step="0.2"
                         value={simulatedTexture}
                         onChange={(e) => handleSimTextureChange(e.target.value)}
-                        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-red-600"
+                        className="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-green-600"
                       />
                     </div>
                   </div>
@@ -883,7 +883,7 @@ export function PredictPage() {
                     </span>
 
                     <div className={`text-2xl font-black ${
-                      simulatedProbability >= 0.5 ? 'text-red-700 dark:text-red-400' : 'text-emerald-700 dark:text-emerald-400'
+                      simulatedProbability >= 0.5 ? 'text-green-700 dark:text-green-400' : 'text-emerald-700 dark:text-emerald-400'
                     }`}>
                       {simulatedProbability >= 0.5 ? 'MALIGNANT' : 'BENIGN'}
                     </div>
@@ -900,7 +900,7 @@ export function PredictPage() {
                     <div className="w-full bg-slate-200 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${
-                          simulatedProbability >= 0.5 ? 'bg-red-600' : 'bg-emerald-600'
+                          simulatedProbability >= 0.5 ? 'bg-green-600' : 'bg-emerald-600'
                         }`}
                         style={{ width: `${simulatedProbability * 100}%` }}
                       />
@@ -920,7 +920,7 @@ export function PredictPage() {
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div>
                     <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                      <Activity className="w-4 h-4 text-red-600" />
+                      <Activity className="w-4 h-4 text-green-600" />
                       <span>Extracted Cytometric Nuclear Biomarkers vs. Reference Baselines</span>
                     </h3>
                     <p className="text-xs text-slate-400">Quantitative computerized measurements derived from specimen cell nuclei compared to normal benign thresholds.</p>
@@ -961,7 +961,7 @@ export function PredictPage() {
                             <td className="py-3 px-3">
                               <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                 isAbnormal
-                                  ? 'bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300'
+                                  ? 'bg-green-100 dark:bg-green-950/80 text-green-800 dark:text-green-300'
                                   : 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300'
                               }`}>
                                 {row.status}
@@ -989,7 +989,7 @@ export function PredictPage() {
                 <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3">
                   <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                      <Stethoscope className="w-4 h-4 text-red-600" />
+                      <Stethoscope className="w-4 h-4 text-green-600" />
                       <span>Differential Diagnoses & Likelihood</span>
                     </h4>
                     <span className="text-[10px] text-slate-400 font-mono">Clinical Staging</span>
@@ -1009,7 +1009,7 @@ export function PredictPage() {
                           <span className="text-xs font-bold text-slate-900 dark:text-white">
                             {diff.condition}
                           </span>
-                          <span className="text-xs font-mono font-bold text-red-700 dark:text-red-400">
+                          <span className="text-xs font-mono font-bold text-green-700 dark:text-green-400">
                             {diff.likelihood} Likelihood
                           </span>
                         </div>
@@ -1023,11 +1023,11 @@ export function PredictPage() {
               </div>
 
               {/* Recommended Clinical Next Steps & Action Plan */}
-              <div className="p-6 rounded-2xl border-2 border-red-200 dark:border-red-900/60 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+              <div className="p-6 rounded-2xl border-2 border-green-200 dark:border-green-900/60 bg-white dark:bg-slate-900 shadow-sm space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div>
                     <h3 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-red-600" />
+                      <ShieldCheck className="w-4 h-4 text-green-600" />
                       <span>Recommended Clinical Next Steps & Treatment Workup Protocol</span>
                     </h3>
                     <p className="text-xs text-slate-400">Actionable clinical oncology pathway formulated according to NCCN / CAP breast pathology guidelines.</p>
@@ -1035,7 +1035,7 @@ export function PredictPage() {
                   <button
                     type="button"
                     onClick={handlePrintReport}
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-700 hover:bg-red-800 text-white text-xs font-bold shadow-sm transition-all"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-white text-xs font-bold shadow-sm transition-all"
                   >
                     <Printer className="w-3.5 h-3.5" />
                     <span>Print Protocol</span>
@@ -1051,7 +1051,7 @@ export function PredictPage() {
                       <div className="space-y-1.5">
                         <span className={`text-[9px] font-mono font-bold px-2 py-0.5 rounded uppercase tracking-wider inline-block ${
                           rec.priority.includes('URGENT')
-                            ? 'bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-300'
+                            ? 'bg-green-100 dark:bg-green-950 text-green-800 dark:text-green-300'
                             : rec.priority.includes('HIGH')
                             ? 'bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-300'
@@ -1071,8 +1071,8 @@ export function PredictPage() {
               </div>
 
               {/* Patient-Friendly Summary */}
-              <div className="p-6 rounded-2xl border border-red-200 dark:border-red-900/60 bg-red-50/30 dark:bg-red-950/20 shadow-sm space-y-2">
-                <div className="flex items-center gap-2 text-red-700 dark:text-red-400">
+              <div className="p-6 rounded-2xl border border-green-200 dark:border-green-900/60 bg-green-50/30 dark:bg-green-950/20 shadow-sm space-y-2">
+                <div className="flex items-center gap-2 text-green-700 dark:text-green-400">
                   <HelpCircle className="w-4 h-4" />
                   <h4 className="text-xs font-bold uppercase tracking-wider">
                     Patient-Centered Plain-Language Summary
@@ -1107,14 +1107,14 @@ export function PredictPage() {
                   onClick={handleFillRandomSample}
                   className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold shadow-sm transition-all"
                 >
-                  <RotateCcw className="w-3.5 h-3.5 text-red-600" />
+                  <RotateCcw className="w-3.5 h-3.5 text-green-600" />
                   <span>Random Row</span>
                 </button>
 
                 <select
                   value={selectedRunId}
                   onChange={(e) => setSelectedRunId(e.target.value)}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-red-500"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-green-500"
                 >
                   {modelsList.map(m => (
                     <option key={m.id} value={m.id}>
@@ -1149,13 +1149,13 @@ export function PredictPage() {
                           value={currentVal}
                           onChange={(e) => handleInputChange(col, e.target.value, 'numeric')}
                           required
-                          className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                          className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-mono font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
                         />
                       ) : (
                         <select
                           value={currentVal}
                           onChange={(e) => handleInputChange(col, e.target.value, 'categorical')}
-                          className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-red-500"
+                          className="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-green-500"
                         >
                           {(meta.options || []).map(opt => (
                             <option key={opt} value={opt}>
@@ -1172,7 +1172,7 @@ export function PredictPage() {
               <button
                 type="submit"
                 disabled={predicting}
-                className="w-full py-3.5 rounded-xl bg-red-700 hover:bg-red-800 text-white font-extrabold text-sm shadow-xl shadow-red-950/20 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl bg-green-700 hover:bg-green-800 text-white font-extrabold text-sm shadow-xl shadow-green-950/20 transition-all hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center gap-2"
               >
                 {predicting ? (
                   <>
@@ -1233,7 +1233,7 @@ export function PredictPage() {
                             </div>
                             <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
                               <div
-                                className="bg-red-600 h-full rounded-full transition-all duration-300"
+                                className="bg-green-600 h-full rounded-full transition-all duration-300"
                                 style={{ width: `${prob * 100}%` }}
                               />
                             </div>
