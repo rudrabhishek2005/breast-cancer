@@ -20,33 +20,6 @@ BUILTIN_DATASETS = {
         "description": "Clinical Fine-Needle Aspirate (FNA) nuclear morphometry measurements to classify Malignant vs. Benign breast lesions with 97%+ accuracy.",
         "is_custom": False,
     },
-    "titanic": {
-        "id": "titanic",
-        "name": "Titanic Survival",
-        "task_type": "binary",
-        "target_col": "Survived",
-        "file_path": str(settings.DATA_DIR / "titanic.csv"),
-        "description": "Predict passenger survival on the Titanic based on demographic and voyage attributes.",
-        "is_custom": False,
-    },
-    "california_housing": {
-        "id": "california_housing",
-        "name": "California Housing",
-        "task_type": "regression",
-        "target_col": "MedHouseVal",
-        "file_path": str(settings.DATA_DIR / "california_housing.csv"),
-        "description": "Predict median house values for California districts derived from the 1990 U.S. Census.",
-        "is_custom": False,
-    },
-    "wine_quality": {
-        "id": "wine_quality",
-        "name": "Wine Recognition",
-        "task_type": "multiclass",
-        "target_col": "cultivar",
-        "file_path": str(settings.DATA_DIR / "wine_quality.csv"),
-        "description": "Classify wine cultivars using 13 chemical constituents from Italian wine samples.",
-        "is_custom": False,
-    }
 }
 
 

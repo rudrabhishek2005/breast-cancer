@@ -219,7 +219,7 @@ export function PredictPage() {
         formData.append('preset_name', targetPreset);
       }
 
-      if (selectedRunId) {
+      if (selectedRunId && selectedDatasetId === 'breast_cancer') {
         formData.append('model_run_id', selectedRunId);
       }
 

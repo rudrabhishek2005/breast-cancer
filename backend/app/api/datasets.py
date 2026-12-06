@@ -19,7 +19,13 @@ from app.ml.drift import analyze_dataset_drift
 router = APIRouter(prefix="/api/datasets", tags=["datasets"])
 
 def ensure_builtin_datasets_in_db(db: Session):
-    """Syncs predefined datasets to the database if not already present."""
+    """Syncs predefined datasets to the database and removes retired non-oncology built-ins."""
+    # Remove any non-custom built-in datasets no longer in BUILTIN_DATASETS
+    db.query(DatasetRecord).filter(
+        DatasetRecord.is_custom == False,  # noqa: E712
+        ~DatasetRecord.id.in_(list(BUILTIN_DATASETS.keys()))
+    ).delete(synchronize_session=False)
+
     for d_id, meta in BUILTIN_DATASETS.items():
         existing = db.query(DatasetRecord).filter(DatasetRecord.id == d_id).first()
         if not existing:

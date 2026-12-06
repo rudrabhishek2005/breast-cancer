@@ -27,12 +27,25 @@ class BiopsyImageAnalyzer:
         self.bundle = None
         self._load_model()
 
+    def _is_valid_breast_cancer_bundle(self, bundle: Any) -> bool:
+        """Checks that the loaded bundle is trained on Wisconsin breast cancer morphometry features."""
+        if not isinstance(bundle, dict):
+            return False
+        f_names = bundle.get("feature_names", [])
+        if "mean radius" in f_names:
+            return True
+        prep = bundle.get("preprocessor")
+        num_cols = getattr(prep, "numeric_cols", []) or []
+        return "mean radius" in num_cols
+
     def _load_model(self):
         """Loads the trained ML model and preprocessor."""
         if os.path.exists(self.model_path):
             try:
-                self.bundle = joblib.load(self.model_path)
-                return
+                bundle = joblib.load(self.model_path)
+                if self._is_valid_breast_cancer_bundle(bundle):
+                    self.bundle = bundle
+                    return
             except Exception:
                 pass
 
@@ -40,8 +53,10 @@ class BiopsyImageAnalyzer:
         candidates = list(settings.MODELS_DIR.glob("*breast_cancer*.joblib"))
         for c in candidates:
             try:
-                self.bundle = joblib.load(str(c))
-                break
+                bundle = joblib.load(str(c))
+                if self._is_valid_breast_cancer_bundle(bundle):
+                    self.bundle = bundle
+                    break
             except Exception:
                 pass
 
@@ -248,19 +263,23 @@ class BiopsyImageAnalyzer:
 
         return morphometry, annotated_b64, nuclei_count, cellularity_pct
 
+    def _score_from_morphometry(self, morphometry: Dict[str, float]) -> tuple:
+        """Computes continuous malignancy probability and label from extracted morphometry."""
+        score = (
+            (morphometry["mean radius"] - 12.0) / 4.5 +
+            (morphometry["mean concavity"] - 0.05) / 0.12 +
+            (morphometry["worst perimeter"] - 85.0) / 35.0
+        ) / 3.0
+        prob_mal = float(1.0 / (1.0 + np.exp(-score * 3.0)))
+        diag_str = "Malignant" if prob_mal >= 0.5 else "Benign"
+        return diag_str, prob_mal
+
     def _predict_with_model(self, morphometry: Dict[str, float]) -> Dict[str, Any]:
         """Runs inference through trained XGBoost / Ensemble model."""
         if not self.bundle:
-            # Fallback deterministic diagnostic formula
-            score = (
-                (morphometry["mean radius"] - 12.0) / 4.5 +
-                (morphometry["mean concavity"] - 0.05) / 0.12 +
-                (morphometry["worst perimeter"] - 85.0) / 35.0
-            ) / 3.0
-            prob_mal = float(1.0 / (1.0 + np.exp(-score * 3.0)))
-            is_mal = prob_mal >= 0.5
+            diag_str, prob_mal = self._score_from_morphometry(morphometry)
             return {
-                "diagnosis": "Malignant" if is_mal else "Benign",
+                "diagnosis": diag_str,
                 "probabilities": {
                     "Malignant": round(prob_mal, 4),
                     "Benign": round(1.0 - prob_mal, 4)
@@ -300,9 +319,8 @@ class BiopsyImageAnalyzer:
                 "Benign": round(prob_ben, 4)
             }
 
-        except Exception as e:
-            diag_str = "Malignant" if morphometry["mean radius"] > 14.5 else "Benign"
-            prob_mal = 0.945 if diag_str == "Malignant" else 0.055
+        except Exception:
+            diag_str, prob_mal = self._score_from_morphometry(morphometry)
             probs_dict = {"Malignant": round(prob_mal, 4), "Benign": round(1.0 - prob_mal, 4)}
 
         t_diff = ((cv2.getTickCount() - t0) / cv2.getTickFrequency() * 1000) if cv2 else 1.8

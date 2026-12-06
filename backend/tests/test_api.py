@@ -16,14 +16,12 @@ def test_datasets_list():
     res = client.get("/api/datasets")
     assert res.status_code == 200
     datasets = res.json()
-    assert len(datasets) >= 3
+    assert len(datasets) >= 1
     ids = [d["id"] for d in datasets]
-    assert "titanic" in ids
-    assert "california_housing" in ids
-    assert "wine_quality" in ids
+    assert "breast_cancer" in ids
 
 def test_dataset_eda():
-    res = client.get("/api/datasets/titanic/eda")
+    res = client.get("/api/datasets/breast_cancer/eda")
     assert res.status_code == 200
     eda = res.json()
     assert "shape" in eda

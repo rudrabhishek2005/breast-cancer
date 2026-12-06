@@ -11,7 +11,7 @@ from fastapi import APIRouter, Depends, HTTPException, File, UploadFile, Form
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models_db import ModelRunRecord, DatasetRecord
+from app.models_db import ModelRunRecord, DatasetRecord, ExperimentRecord
 from app.schemas import PredictionRequest, PredictionResponse
 from app.ml.datasets import load_dataset_df
 from app.ml.image_analyzer import BiopsyImageAnalyzer
@@ -278,12 +278,14 @@ async def analyze_biopsy_image(
             detail="No valid image provided. Please upload a biopsy image (.png, .jpg, .jpeg) or choose a preset."
         )
 
-    # Resolve model file if custom model_run_id provided
+    # Resolve model file only if it belongs to a breast_cancer experiment
     model_file_path = None
     if model_run_id:
         run = db.query(ModelRunRecord).filter(ModelRunRecord.id == model_run_id).first()
         if run and run.model_file_path and os.path.exists(run.model_file_path):
-            model_file_path = run.model_file_path
+            exp = db.query(ExperimentRecord).filter(ExperimentRecord.id == run.experiment_id).first()
+            if exp and exp.dataset_id == "breast_cancer":
+                model_file_path = run.model_file_path
 
     try:
         analyzer = BiopsyImageAnalyzer(model_file_path)

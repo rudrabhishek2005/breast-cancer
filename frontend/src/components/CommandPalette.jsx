@@ -74,7 +74,7 @@ export function CommandPalette({ isOpen, onClose }) {
           <input
             type="text"
             autoFocus
-            placeholder="Type a command or search (e.g. Titanic, Predict, Train)..."
+            placeholder="Type a command or search (e.g. Breast Cancer, Predict, Train)..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full text-xs bg-transparent text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none"
