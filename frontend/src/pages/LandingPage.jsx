@@ -74,19 +74,18 @@ export function LandingPage() {
       <section className="text-center space-y-6 pt-4">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-900 text-green-800 dark:text-green-300 text-xs font-bold shadow-sm">
           <Activity className="w-4 h-4 text-green-600" />
-          <span>Clinical Oncology Automated Machine Learning & Diagnostic Benchmark</span>
+          <span>Deep Learning Histopathology & Clinical Oncology AutoML</span>
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight">
-          Clinical Oncology AI with{' '}
+          Breast Cancer AI with{' '}
           <span className="text-green-700 dark:text-green-500 underline decoration-green-200 dark:decoration-green-900/60 decoration-wavy underline-offset-8">
-            98.2% Diagnostic Accuracy
+            ResNet-50, ViT &amp; CNN
           </span>
         </h1>
 
         <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
-          Benchmark, tune, and explain state-of-the-art machine learning models across microscopic histopathology tissue biopsies and clinical cohorts.
-          Engineered with strict zero-leakage 5-fold cross-validation, Optuna Bayesian hyperparameter optimization, and TreeSHAP explainability.
+          Diagnose digitized TCGA-BRCA biopsy tissue with ResNet-50, Vision Transformer (ViT-B/16), and Baseline CNN alongside Grad-CAM &amp; Attention Rollout explainability, plus leak-free 5-fold AutoML benchmarking on clinical FNA cohorts.
         </p>
 
         {/* Primary Action Buttons - All Active */}
@@ -113,7 +112,7 @@ export function LandingPage() {
             className="flex items-center gap-2 px-5 py-3.5 rounded-xl border-2 border-green-200 dark:border-green-900/80 bg-white dark:bg-slate-900 text-green-700 dark:text-green-400 hover:bg-green-50 dark:hover:bg-green-950/40 font-bold text-sm shadow-sm transition-all hover:scale-[1.01]"
           >
             <Scale className="w-4 h-4 text-green-600" />
-            <span>View 98.2% Accuracy Leaderboard</span>
+            <span>View DL &amp; AutoML Leaderboard</span>
           </button>
 
           <button
@@ -320,7 +319,7 @@ export function LandingPage() {
                 <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-green-700 dark:text-green-400">
                   <span>Target: {ds.target_col}</span>
                   <div className="flex items-center gap-1">
-                    <span>{isCancer ? '98.2% Leaderboard' : 'Leaderboard'}</span>
+                    <span>{isCancer ? 'Model Leaderboard' : 'Leaderboard'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </div>
                 </div>

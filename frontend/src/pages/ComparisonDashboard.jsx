@@ -44,10 +44,17 @@ export function ComparisonDashboard() {
   } = useApp();
 
   const [dashboardData, setDashboardData] = useState(null);
+  const [dlBenchmarks, setDlBenchmarks] = useState(null);
   const [loading, setLoading] = useState(true);
   const [metricKey, setMetricKey] = useState('tuned_score'); // tuned_score, train_time_sec, inference_latency_ms
   const [sortField, setSortField] = useState('tuned_score');
   const [sortOrder, setSortOrder] = useState('desc');
+
+  useEffect(() => {
+    api.getDLBenchmarks()
+      .then(data => setDlBenchmarks(data))
+      .catch(() => {});
+  }, []);
 
   // Load dashboard data whenever activeExperimentId changes
   useEffect(() => {
@@ -322,6 +329,101 @@ export function ComparisonDashboard() {
           </table>
         </div>
       </div>
+
+      {/* Deep Learning Histopathology Benchmark (CNN, ResNet-50, ViT) */}
+      {dlBenchmarks?.evaluation_details && Object.keys(dlBenchmarks.evaluation_details).length > 0 && (
+        <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-green-600" />
+                <span>Deep Learning Vision Benchmark (TCGA-BRCA Histopathology)</span>
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Evaluated on {dlBenchmarks.dataset_info?.test_samples || 400} held-out biopsy patches ({dlBenchmarks.dataset_info?.total_images?.toLocaleString() || '2,800'} total 224×224 RGB patches)
+              </p>
+            </div>
+            <button
+              onClick={() => setActivePage('predict')}
+              className="px-3 py-1.5 rounded-lg bg-green-700 hover:bg-green-800 text-white text-xs font-semibold transition-colors"
+            >
+              Test ResNet-50 / CNN Live
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                  <th className="p-3 font-semibold">Architecture</th>
+                  <th className="p-3 font-semibold text-right">Accuracy</th>
+                  <th className="p-3 font-semibold text-right">Precision</th>
+                  <th className="p-3 font-semibold text-right">Recall</th>
+                  <th className="p-3 font-semibold text-right">Specificity</th>
+                  <th className="p-3 font-semibold text-right">F1-Score</th>
+                  <th className="p-3 font-semibold text-right">ROC-AUC</th>
+                  <th className="p-3 font-semibold text-right">Latency</th>
+                  <th className="p-3 font-semibold text-right">Parameters</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
+                {Object.entries(dlBenchmarks.evaluation_details).map(([name, m]) => (
+                  <tr key={name} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                    <td className="p-3 font-bold text-slate-900 dark:text-white">{name}</td>
+                    <td className="p-3 text-right font-mono font-bold text-emerald-600 dark:text-emerald-400">{(m.accuracy * 100).toFixed(2)}%</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">{(m.precision * 100).toFixed(2)}%</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">{(m.recall * 100).toFixed(2)}%</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">{(m.specificity * 100).toFixed(2)}%</td>
+                    <td className="p-3 text-right font-mono text-slate-700 dark:text-slate-300">{(m.f1_score * 100).toFixed(2)}%</td>
+                    <td className="p-3 text-right font-mono font-bold text-green-700 dark:text-green-400">{(m.roc_auc * 100).toFixed(2)}%</td>
+                    <td className="p-3 text-right font-mono text-slate-500">{m.avg_latency_ms?.toFixed(2)} ms</td>
+                    <td className="p-3 text-right font-mono text-slate-500">{m.total_parameters?.toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800">
+            <div className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+              Deep Learning Architectures Comparison (% on 400 Held-Out Test Patches)
+            </div>
+            <div className="w-full h-64">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={Object.entries(dlBenchmarks.evaluation_details).map(([name, m]) => ({
+                    name,
+                    Accuracy: Number((m.accuracy * 100).toFixed(2)),
+                    Recall: Number((m.recall * 100).toFixed(2)),
+                    Specificity: Number((m.specificity * 100).toFixed(2)),
+                    'F1-Score': Number((m.f1_score * 100).toFixed(2)),
+                    'ROC-AUC': Number((m.roc_auc * 100).toFixed(2)),
+                  }))}
+                  margin={{ top: 10, right: 10, left: -10, bottom: 5 }}
+                >
+                  <CartesianGrid strokeDasharray="3 3" stroke="#64748b" strokeOpacity={0.15} />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                  <YAxis domain={[60, 100]} tick={{ fontSize: 11, fill: '#94a3b8' }} />
+                  <Tooltip
+                    contentStyle={{
+                      backgroundColor: '#0f172a',
+                      borderColor: '#1e293b',
+                      borderRadius: '0.75rem',
+                      fontSize: '12px',
+                      color: '#f8fafc',
+                    }}
+                  />
+                  <Legend wrapperStyle={{ fontSize: '11px' }} />
+                  <Bar dataKey="Accuracy" fill="#16a34a" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Recall" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="Specificity" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="F1-Score" fill="#f59e0b" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="ROC-AUC" fill="#10b981" radius={[4, 4, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Grid: Radar Chart + Untuned vs Tuned Bar Chart */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

@@ -62,6 +62,7 @@ export function PredictPage() {
 
   // Image analysis state - clean initial state waiting for user upload
   const [presets, setPresets] = useState([]);
+  const [testPatches, setTestPatches] = useState({ benign: [], malignant: [] });
   const [selectedPresetId, setSelectedPresetId] = useState(null);
   const [uploadedFile, setUploadedFile] = useState(null);
   const [imagePreviewUrl, setImagePreviewUrl] = useState(null);
@@ -86,13 +87,20 @@ export function PredictPage() {
     }
   }, [selectedDatasetId]);
 
-  // Load biopsy presets list for optional reference only - NEVER auto-analyze or pre-populate on initial visit
+  // Load biopsy presets list & 400-image TCGA-BRCA test split for optional testing
   useEffect(() => {
     api.getBiopsyPresets()
       .then(data => {
         setPresets(data || []);
       })
       .catch(console.error);
+    api.getDLBenchmarks()
+      .then(data => {
+        if (data?.test_patches) {
+          setTestPatches(data.test_patches);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   // Load experiment models and schema
@@ -274,6 +282,22 @@ export function PredictPage() {
     setUploadedFile(null);
     setImagePreviewUrl(p.url);
     runImageAnalysis(null, p.id);
+  };
+
+  // Run analysis on a random patch from the 400-image TCGA-BRCA test set
+  const handleRandomTestPatch = (label) => {
+    const list = testPatches[label] || [];
+    if (list.length === 0) {
+      addToast(`No ${label} test patches found`, 'error');
+      return;
+    }
+    const fname = list[Math.floor(Math.random() * list.length)];
+    const relId = `test/${label}/${fname}`;
+    setSelectedPresetId(relId);
+    setUploadedFile(null);
+    setImagePreviewUrl(`/api/predict/test-patch/${label}/${fname}`);
+    addToast(`Loaded TCGA-BRCA test patch (${label}): ${fname}`, 'info');
+    runImageAnalysis(null, relId);
   };
 
   // Tabular form handlers
@@ -528,6 +552,26 @@ export function PredictPage() {
                         </option>
                       ))}
                     </select>
+                    {(testPatches.benign.length > 0 || testPatches.malignant.length > 0) && (
+                      <div className="flex items-center gap-1.5 pt-1">
+                        <button
+                          type="button"
+                          onClick={() => handleRandomTestPatch('benign')}
+                          disabled={analyzingImage}
+                          className="flex-1 py-1 px-2 rounded-md border border-emerald-300 dark:border-emerald-800 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold hover:bg-emerald-100 dark:hover:bg-emerald-900/50 transition-colors"
+                        >
+                          Random Benign ({testPatches.benign.length})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleRandomTestPatch('malignant')}
+                          disabled={analyzingImage}
+                          className="flex-1 py-1 px-2 rounded-md border border-rose-300 dark:border-rose-800 bg-rose-50/70 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 text-[10px] font-bold hover:bg-rose-100 dark:hover:bg-rose-900/50 transition-colors"
+                        >
+                          Random Malignant ({testPatches.malignant.length})
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -591,7 +635,7 @@ export function PredictPage() {
                   Awaiting Specimen Upload
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Upload a digitized biopsy slide or fine needle aspirate (FNA) above. The automated oncology engine will extract 30 nuclear morphometric biomarkers, predict malignancy probability with $\ge 98\%$ accuracy, and provide clinical recommendations.
+                  Upload a digitized biopsy slide or choose from the 400-image TCGA-BRCA test cohort above. The Deep Learning engine (ResNet-50, ViT-B/16, Baseline CNN) will classify Benign vs. Malignant tissue, render Grad-CAM / Attention Rollout heatmaps, and extract 30 nuclear morphometric biomarkers.
                 </p>
               </div>
 

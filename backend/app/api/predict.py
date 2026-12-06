@@ -2,14 +2,17 @@
 API routes for interactive real-time inference, sample data retrieval, and local SHAP waterfall explanations for HyperBench AI.
 """
 import os
+import json
 import time
 import joblib
 import numpy as np
 import pandas as pd
 from typing import Dict, Any, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, File, UploadFile, Form
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
+from app.config import settings
 from app.database import get_db
 from app.models_db import ModelRunRecord, DatasetRecord, ExperimentRecord
 from app.schemas import PredictionRequest, PredictionResponse
@@ -307,13 +310,19 @@ async def analyze_biopsy_image(
         filename = file.filename
         image_bytes = await file.read()
     elif preset_name:
-        filename = os.path.basename(preset_name)
+        clean_rel = preset_name.replace("\\", "/").lstrip("/")
+        filename = os.path.basename(clean_rel)
         candidates = [
             os.path.join("frontend", "public", "images", filename),
             os.path.join("frontend", "dist", "images", filename),
             os.path.join("public", "images", filename),
             os.path.join("MBU", "breast-cancer-detection", "app", "static", "samples", filename),
         ]
+        # Support test/<label>/<filename> from the 400-image TCGA-BRCA test split
+        parts = clean_rel.split("/")
+        if len(parts) == 3 and parts[0] == "test" and parts[1] in ("benign", "malignant"):
+            mbu_test = settings.BASE_DIR / "MBU" / "breast-cancer-detection" / "data" / "processed" / "test" / parts[1] / parts[2]
+            candidates.insert(0, str(mbu_test))
         for c in candidates:
             if os.path.exists(c):
                 with open(c, "rb") as f:
@@ -341,4 +350,59 @@ async def analyze_biopsy_image(
         return report
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Image analysis error: {str(e)}")
+
+
+@router.get("/dl-benchmarks")
+def get_dl_benchmarks():
+    """Returns real evaluated Deep Learning benchmarks (Baseline CNN, ResNet-50, ViT) and TCGA-BRCA dataset info."""
+    mbu_dir = settings.BASE_DIR / "MBU" / "breast-cancer-detection"
+    if not mbu_dir.exists():
+        mbu_dir = settings.BASE_DIR.parent / "MBU" / "breast-cancer-detection"
+
+    dataset_info = {}
+    ds_path = mbu_dir / "data" / "dataset_info.json"
+    if ds_path.exists():
+        with open(ds_path, "r", encoding="utf-8") as f:
+            dataset_info = json.load(f)
+
+    eval_details = {}
+    eval_path = mbu_dir / "app" / "static" / "results" / "evaluation_details.json"
+    if eval_path.exists():
+        with open(eval_path, "r", encoding="utf-8") as f:
+            eval_details = json.load(f)
+
+    test_patches = {"benign": [], "malignant": []}
+    test_dir = mbu_dir / "data" / "processed" / "test"
+    for label in ("benign", "malignant"):
+        lbl_dir = test_dir / label
+        if lbl_dir.exists():
+            test_patches[label] = sorted(
+                f.name for f in lbl_dir.iterdir()
+                if f.is_file() and f.suffix.lower() in (".png", ".jpg", ".jpeg")
+            )
+
+    from app.ml.dl_models import get_dl_engine
+    dl_models = get_dl_engine().available_models()
+
+    return {
+        "dataset_info": dataset_info,
+        "evaluation_details": eval_details,
+        "dl_models": dl_models,
+        "test_patches": test_patches,
+    }
+
+
+@router.get("/test-patch/{label}/{filename}")
+def get_test_patch(label: str, filename: str):
+    """Serves a real TCGA-BRCA test patch image safely."""
+    if label not in ("benign", "malignant"):
+        raise HTTPException(status_code=400, detail="Invalid label")
+    safe_name = os.path.basename(filename)
+    mbu_dir = settings.BASE_DIR / "MBU" / "breast-cancer-detection"
+    if not mbu_dir.exists():
+        mbu_dir = settings.BASE_DIR.parent / "MBU" / "breast-cancer-detection"
+    patch_path = mbu_dir / "data" / "processed" / "test" / label / safe_name
+    if not patch_path.exists():
+        raise HTTPException(status_code=404, detail="Test patch not found")
+    return FileResponse(str(patch_path))
 

@@ -66,6 +66,7 @@ export const api = {
   }),
   getSampleInputRow: (datasetId) => fetchJson(`/predict/sample/${datasetId}`),
   getBiopsyPresets: () => fetchJson('/predict/presets'),
+  getDLBenchmarks: () => fetchJson('/predict/dl-benchmarks'),
   predictImage: async (formData) => {
     const res = await fetch(`${API_BASE}/predict/image`, {
       method: 'POST',

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { api } from '../api/client';
 import { CorrelationHeatmap } from '../components/CorrelationHeatmap';
@@ -28,7 +28,14 @@ export function DatasetExplorer() {
   } = useApp();
 
   const [activeTab, setActiveTab] = useState('summary'); // summary, correlations, preview, upload
+  const [dlBenchmarks, setDlBenchmarks] = useState(null);
   const [uploadLoading, setUploadLoading] = useState(false);
+
+  useEffect(() => {
+    api.getDLBenchmarks()
+      .then(data => setDlBenchmarks(data))
+      .catch(() => {});
+  }, []);
   const [uploadForm, setUploadForm] = useState({
     name: '',
     task_type: 'binary',
@@ -152,11 +159,23 @@ export function DatasetExplorer() {
       {/* Histopathology Slide Examination (If Breast Cancer) */}
       {dataset_info.id === 'breast_cancer' && (
         <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm space-y-3">
-          <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-100 dark:border-slate-800">
-            <span className="font-bold text-slate-900 dark:text-white">
-              Histopathology Biopsy Slides & Nuclear Morphology Correlation
-            </span>
-            <span className="text-[11px] font-mono text-slate-500">40× Optical Magnification • H&E Stain</span>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs pb-2 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span className="font-bold text-slate-900 dark:text-white block">
+                {dlBenchmarks?.dataset_info?.dataset_name || 'TCGA-BRCA Histopathology Biopsy Dataset'}
+              </span>
+              <span className="text-[11px] text-slate-500">
+                {dlBenchmarks?.dataset_info?.source || 'NCI Genomic Data Commons (GDC) / TCIA'}
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+              <span className="px-2 py-0.5 rounded bg-green-50 dark:bg-green-950/60 text-green-700 dark:text-green-300 font-bold">
+                {(dlBenchmarks?.dataset_info?.total_images || 2800).toLocaleString()} Patches (224×224)
+              </span>
+              <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                Train: {(dlBenchmarks?.dataset_info?.train_samples || 2000).toLocaleString()} • Val: {dlBenchmarks?.dataset_info?.val_samples || 400} • Test: {dlBenchmarks?.dataset_info?.test_samples || 400}
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
