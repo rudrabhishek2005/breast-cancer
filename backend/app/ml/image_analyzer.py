@@ -60,8 +60,8 @@ class BiopsyImageAnalyzer:
             except Exception:
                 pass
 
-    def analyze_image_bytes(self, image_bytes: bytes, filename: str = "specimen.png") -> Dict[str, Any]:
-        """Processes raw image bytes, extracts morphometry, and generates clinical diagnostic report."""
+    def analyze_image_bytes(self, image_bytes: bytes, filename: str = "specimen.png", dl_model: str = "resnet50") -> Dict[str, Any]:
+        """Processes raw image bytes, runs deep learning & morphometry inference, and generates clinical report."""
         # 1. Load image via PIL and OpenCV
         pil_img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
         img_np = np.array(pil_img)
@@ -72,8 +72,35 @@ class BiopsyImageAnalyzer:
             img_np, filename=filename
         )
 
-        # 3. Predict Diagnosis with ML Model
-        pred_dict = self._predict_with_model(morphometry)
+        # 3. Predict Diagnosis with PyTorch Deep Learning (ResNet-50 / ViT / CNN) or Morphometry XGBoost
+        dl_arch = (dl_model or "resnet50").lower()
+        dl_extra: Dict[str, Any] = {}
+        if dl_arch != "morphometry_xgboost":
+            try:
+                from app.ml.dl_models import get_dl_engine
+                dl_res = get_dl_engine().predict_image(pil_img, selected_arch=dl_arch)
+                pred_dict = dl_res
+                dl_extra = {
+                    "dl_arch": dl_res.get("dl_arch", dl_arch),
+                    "explanation_method": dl_res.get("explanation_method", "Grad-CAM"),
+                    "gradcam_overlay_b64": dl_res.get("gradcam_overlay_b64"),
+                    "all_model_predictions": dl_res.get("all_model_predictions", []),
+                }
+            except Exception:
+                pred_dict = self._predict_with_model(morphometry)
+        else:
+            pred_dict = self._predict_with_model(morphometry)
+            try:
+                from app.ml.dl_models import get_dl_engine
+                dl_res = get_dl_engine().predict_image(pil_img, selected_arch="resnet50")
+                dl_extra = {
+                    "dl_arch": "morphometry_xgboost",
+                    "explanation_method": "Nuclear Contour Morphometry",
+                    "gradcam_overlay_b64": dl_res.get("gradcam_overlay_b64"),
+                    "all_model_predictions": dl_res.get("all_model_predictions", []),
+                }
+            except Exception:
+                pass
 
         # 4. Generate Comprehensive Clinical Pathology Explanation
         report = self._generate_clinical_pathology_report(
@@ -85,7 +112,7 @@ class BiopsyImageAnalyzer:
             cellularity_pct=cellularity_pct,
             annotated_b64=annotated_b64
         )
-
+        report.update(dl_extra)
         return report
 
     def _extract_morphometry_and_annotate(self, img_rgb: np.ndarray, filename: str = "") -> tuple:

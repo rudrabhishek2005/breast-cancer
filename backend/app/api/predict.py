@@ -214,6 +214,30 @@ def list_biopsy_image_presets():
             "description": "High nuclear-to-cytoplasmic ratio and coarse chromatin aggregation."
         },
         {
+            "id": "sample_malignant_4.png",
+            "title": "Case M-4: Ductal Carcinoma (TCGA-B6)",
+            "category": "Malignant",
+            "badge": "Primary Tumor",
+            "url": "/images/sample_malignant_4.png",
+            "description": "Irregular mitotic figures and disorganized stromal infiltration."
+        },
+        {
+            "id": "sample_malignant_5.png",
+            "title": "Case M-5: Invasive Carcinoma (TCGA-AR)",
+            "category": "Malignant",
+            "badge": "Hyperchromatic",
+            "url": "/images/sample_malignant_5.png",
+            "description": "Dense malignant nuclear clusters with loss of glandular polarity."
+        },
+        {
+            "id": "sample_malignant_6.png",
+            "title": "Case M-6: High-Grade IDC (TCGA-LL)",
+            "category": "Malignant",
+            "badge": "High Grade",
+            "url": "/images/sample_malignant_6.png",
+            "description": "Severe nuclear pleomorphism and prominent nucleoli."
+        },
+        {
             "id": "sample_benign_1.png",
             "title": "Case B-1: Quiescent Fibroadenoma",
             "category": "Benign",
@@ -230,12 +254,36 @@ def list_biopsy_image_presets():
             "description": "Regular, smooth elliptical nuclear boundaries with fine, evenly distributed chromatin."
         },
         {
+            "id": "sample_benign_3.png",
+            "title": "Case B-3: Normal Lobular Tissue",
+            "category": "Benign",
+            "badge": "Physiological",
+            "url": "/images/sample_benign_3.png",
+            "description": "Organized lobular architecture with uniform chromatin density."
+        },
+        {
             "id": "sample_benign_4.png",
-            "title": "Case B-3: Sclerosing Adenosis",
+            "title": "Case B-4: Sclerosing Adenosis",
             "category": "Benign",
             "badge": "Physiological",
             "url": "/images/sample_benign_4.png",
             "description": "Preserved dual epithelial-myoepithelial architecture without cytologic atypia."
+        },
+        {
+            "id": "sample_benign_5.png",
+            "title": "Case B-5: Benign Ductal Epithelium",
+            "category": "Benign",
+            "badge": "Low Risk",
+            "url": "/images/sample_benign_5.png",
+            "description": "Benign stromal background with intact myoepithelial layer."
+        },
+        {
+            "id": "sample_benign_6.png",
+            "title": "Case B-6: Normal Mammary Stroma",
+            "category": "Benign",
+            "badge": "Non-Neoplastic",
+            "url": "/images/sample_benign_6.png",
+            "description": "Sparse quiescent nuclei with preserved collagenous matrix."
         }
     ]
 
@@ -245,12 +293,12 @@ async def analyze_biopsy_image(
     file: Optional[UploadFile] = File(None),
     preset_name: Optional[str] = Form(None),
     model_run_id: Optional[str] = Form(None),
+    dl_model: Optional[str] = Form("resnet50"),
     db: Session = Depends(get_db)
 ):
     """
-    Analyzes an uploaded histopathology / biopsy image or clinical preset,
-    extracts nuclear cytometric morphometry, predicts diagnostic classification,
-    and produces a comprehensive clinical oncology pathology report with problem explanation.
+    Analyzes an uploaded histopathology / biopsy image or clinical preset using
+    ResNet-50, Vision Transformer (ViT-B/16), Baseline CNN, or Morphometry XGBoost.
     """
     image_bytes = None
     filename = "specimen.png"
@@ -259,12 +307,12 @@ async def analyze_biopsy_image(
         filename = file.filename
         image_bytes = await file.read()
     elif preset_name:
-        filename = preset_name
-        # Search for preset in frontend/public/images or frontend/dist/images
+        filename = os.path.basename(preset_name)
         candidates = [
-            os.path.join("frontend", "public", "images", preset_name),
-            os.path.join("frontend", "dist", "images", preset_name),
-            os.path.join("public", "images", preset_name),
+            os.path.join("frontend", "public", "images", filename),
+            os.path.join("frontend", "dist", "images", filename),
+            os.path.join("public", "images", filename),
+            os.path.join("MBU", "breast-cancer-detection", "app", "static", "samples", filename),
         ]
         for c in candidates:
             if os.path.exists(c):
@@ -289,7 +337,7 @@ async def analyze_biopsy_image(
 
     try:
         analyzer = BiopsyImageAnalyzer(model_file_path)
-        report = analyzer.analyze_image_bytes(image_bytes, filename=filename)
+        report = analyzer.analyze_image_bytes(image_bytes, filename=filename, dl_model=dl_model or "resnet50")
         return report
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Image analysis error: {str(e)}")
