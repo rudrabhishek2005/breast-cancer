@@ -13,11 +13,20 @@ from app.config import settings
 BUILTIN_DATASETS = {
     "breast_cancer": {
         "id": "breast_cancer",
-        "name": "Breast Cancer (Biopsy & Histology)",
+        "name": "Breast Cancer (WDBC Biopsy & Histology)",
         "task_type": "binary",
         "target_col": "diagnosis",
         "file_path": str(settings.DATA_DIR / "breast_cancer.csv"),
-        "description": "Clinical Fine-Needle Aspirate (FNA) nuclear morphometry measurements to classify Malignant vs. Benign breast lesions with 97%+ accuracy.",
+        "description": "Clinical Fine-Needle Aspirate (FNA) nuclear morphometry measurements (569 cases, 30 biomarkers) to classify Malignant vs. Benign breast lesions.",
+        "is_custom": False,
+    },
+    "breast_cancer_original": {
+        "id": "breast_cancer_original",
+        "name": "Breast Cancer (Cytology Cohort - 699 Cases)",
+        "task_type": "binary",
+        "target_col": "Class",
+        "file_path": str(settings.DATA_DIR / "breast_cancer_original.csv"),
+        "description": "University of Wisconsin clinical FNA cytology cohort (699 patients, 9 cellular grading features: Clump Thickness, Cell Size/Shape Uniformity, Bare Nuclei, Mitoses).",
         "is_custom": False,
     },
 }
